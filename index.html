@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAKBRO GAME STORE – Play More, Worry Less.</title>
+<meta name="description" content="LAKBRO GAME STORE – Top up Free Fire, Mobile Legends, dan Roblox termurah dan tercepat. Play More, Worry Less.">
+<meta name="keywords" content="top up game, free fire, mobile legends, roblox, lakbro, top up murah">
+<meta name="author" content="LAKBRO GAME STORE">
+<meta property="og:title" content="LAKBRO GAME STORE – Play More, Worry Less.">
+<meta property="og:description" content="Top up Free Fire, Mobile Legends, Roblox. Cepat, aman, terpercaya.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{--blue:#2f8bff;--blue2:#0a5cff;--silver:#c9d3e0;--silver2:#8f9bb3;--bg:#070b16;--bg2:#0c1326;--card:#101a33;--line:#1e2b4d;--white:#f4f8ff;--muted:#93a1bd;--ok:#22c55e;--warn:#f59e0b;--danger:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#12306b 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#0b1f4a 0%,transparent 55%),var(--bg);color:var(--white);min-height:100vh;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+img,svg{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit;touch-action:manipulation}
+.container{width:min(1180px,92%);margin:0 auto}
+header{position:sticky;top:0;z-index:60;background:rgba(7,11,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;position:relative}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.brand .logo-wrap{width:46px;height:46px;flex:0 0 46px;filter:drop-shadow(0 0 10px rgba(47,139,255,.55))}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text b{font-size:1.05rem;letter-spacing:1.5px;color:var(--white)}
+.brand-text span{font-size:.62rem;letter-spacing:2.2px;color:var(--blue);font-weight:700}
+nav.menu{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav.menu a{padding:8px 14px;border-radius:10px;font-size:.88rem;font-weight:600;color:var(--silver);transition:.2s;border:1px solid transparent;cursor:pointer;user-select:none}
+nav.menu a:hover{color:var(--white);background:rgba(47,139,255,.12);border-color:rgba(47,139,255,.35)}
+nav.menu a.active{color:var(--white);background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 0 18px rgba(47,139,255,.45)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--white);border-radius:10px;padding:8px 12px;font-size:1.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:.92rem;border:none;transition:.2s;touch-action:manipulation;user-select:none}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 24px rgba(47,139,255,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(47,139,255,.6)}
+.btn-ghost{background:rgba(47,139,255,.1);border:1px solid rgba(47,139,255,.4);color:var(--white)}
+.btn-ghost:hover{background:rgba(47,139,255,.2)}
+.btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.5);color:#ff9b9b}
+.btn-danger:hover{background:rgba(239,68,68,.3)}
+.btn-sm{padding:7px 13px;font-size:.8rem;border-radius:9px}
+.page{display:none;animation:fade .3s ease;position:relative;z-index:1}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{position:relative;padding:70px 0 60px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.1;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.hero h1 .grad{background:linear-gradient(120deg,#fff 0%,var(--blue) 45%,var(--silver) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);margin:16px 0 26px;font-size:1.05rem;max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:5}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:center;pointer-events:none}
+.wolf-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(47,139,255,.35),transparent 65%);filter:blur(10px);animation:pulse 4s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+.wolf{width:min(360px,100%);position:relative;z-index:1;filter:drop-shadow(0 0 24px rgba(47,139,255,.45));pointer-events:none}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(47,139,255,.12);border:1px solid rgba(47,139,255,.4);font-size:.75rem;font-weight:700;letter-spacing:1.5px;color:var(--blue);margin-bottom:16px}
+.hero .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+section.block{padding:60px 0}
+.sec-title{text-align:center;margin-bottom:38px}
+.sec-title h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;letter-spacing:.5px}
+.sec-title h2 span{color:var(--blue)}
+.sec-title p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.loading{text-align:center;padding:30px;color:var(--muted);font-size:.9rem}
+.loading::after{content:'';display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin-left:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.game-card{background:linear-gradient(160deg,var(--card),#0b1329);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;transition:.25s;position:relative;overflow:hidden;cursor:pointer;z-index:2;user-select:none}
+.game-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(47,139,255,.18),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.game-card:hover{transform:translateY(-6px);border-color:rgba(47,139,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.game-card:hover::before{opacity:1}
+.game-logo{width:96px;height:96px;margin:0 auto 16px;border-radius:20px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 8px 22px rgba(0,0,0,.45);overflow:hidden}
+.game-logo img{width:100%;height:100%;object-fit:contain;background:#0a1222;padding:6px}
+.game-card h3{font-size:1.15rem;font-weight:800;position:relative;z-index:1}
+.game-card p{color:var(--muted);font-size:.85rem;margin:6px 0 16px;position:relative;z-index:1}
+.game-card .price-from{color:var(--silver);font-size:.8rem;position:relative;z-index:1}
+.game-card .price-from b{color:var(--blue);font-size:1rem}
+.product-head{display:flex;gap:22px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.product-head .game-logo{width:84px;height:84px;margin:0}
+.product-head h1{font-size:clamp(1.4rem,3vw,2rem);font-weight:900}
+.product-head p{color:var(--muted);font-size:.9rem}
+.nominal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.nominal{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;cursor:pointer;transition:.18s;position:relative;z-index:2;user-select:none}
+.nominal:hover{border-color:rgba(47,139,255,.6);transform:translateY(-3px)}
+.nominal.selected{border-color:var(--blue);background:rgba(47,139,255,.12);box-shadow:0 0 18px rgba(47,139,255,.35)}
+.nominal .name{font-weight:700;font-size:.86rem}
+.nominal .price{color:var(--blue);font-weight:800;font-size:.95rem;margin-top:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:.82rem;color:var(--silver);font-weight:600}
+.field input,.field select,.field textarea{background:#0a1124;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--white);font-family:inherit;font-size:.92rem;outline:none;transition:.2s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,139,255,.18)}
+.field small{color:var(--muted);font-size:.72rem}
+.ketentuan{background:rgba(47,139,255,.07);border:1px solid rgba(47,139,255,.3);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.ketentuan h4{font-size:.9rem;color:var(--blue);margin-bottom:8px;letter-spacing:.5px}
+.ketentuan ul{padding-left:18px;margin:0}
+.ketentuan li{color:var(--silver);font-size:.82rem;margin-bottom:4px}
+.summary{background:linear-gradient(160deg,var(--card),#0b1329);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px;position:relative;z-index:2}
+.summary h3{font-size:1.05rem;margin-bottom:14px;color:var(--blue);letter-spacing:.5px}
+.summary-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.9rem;gap:12px}
+.summary-row:last-of-type{border-bottom:none}
+.summary-row span:first-child{color:var(--muted);flex-shrink:0}
+.summary-row span:last-child{font-weight:700;text-align:right;word-break:break-word}
+.summary-total{display:flex;justify-content:space-between;margin-top:12px;padding-top:14px;border-top:2px solid var(--line);font-size:1.1rem}
+.summary-total b{color:var(--blue)}
+.payment-box{background:linear-gradient(160deg,#0a1a3a,#0b1329);border:1.5px solid rgba(47,139,255,.4);border-radius:18px;padding:22px;margin-top:20px;position:relative;z-index:2}
+.payment-box h3{font-size:1.05rem;margin-bottom:14px;color:var(--blue);letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.payment-method{background:rgba(47,139,255,.08);border:1px solid rgba(47,139,255,.25);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.payment-method:last-child{margin-bottom:0}
+.payment-method .pm-info{display:flex;flex-direction:column;gap:2px}
+.payment-method .pm-name{font-weight:800;font-size:.92rem;color:var(--white)}
+.payment-method .pm-number{font-family:'Courier New',monospace;font-size:1rem;font-weight:800;color:var(--blue);letter-spacing:1px}
+.payment-method .pm-owner{font-size:.78rem;color:var(--muted)}
+.payment-method .pm-copy{background:rgba(47,139,255,.15);border:1px solid rgba(47,139,255,.4);color:var(--white);border-radius:9px;padding:7px 12px;font-size:.78rem;font-weight:700;transition:.2s}
+.payment-method .pm-copy:hover{background:rgba(47,139,255,.3)}
+.payment-qris{text-align:center;margin-top:12px}
+.payment-qris img{max-width:220px;margin:0 auto;border-radius:12px;background:#fff;padding:8px}
+.payment-qris p{font-size:.78rem;color:var(--muted);margin-top:8px}
+.payment-note{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.82rem;color:#fcd34d}
+.payment-note b{color:#fbbf24}
+.price-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:26px}
+.price-table th,.price-table td{padding:13px 16px;text-align:left;font-size:.9rem;border-bottom:1px solid var(--line)}
+.price-table th{background:rgba(47,139,255,.12);color:var(--blue);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
+.price-table tr:last-child td{border-bottom:none}
+.price-table td:last-child{text-align:right;font-weight:800;color:var(--blue)}
+.price-table tr:hover td{background:rgba(47,139,255,.05)}
+.price-group{margin-bottom:38px}
+.price-group h3{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:1.15rem}
+.price-group h3 .mini-logo{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;overflow:hidden}
+.price-group h3 .mini-logo img{width:100%;height:100%;object-fit:contain;background:#0a1222}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;position:relative;transition:.2s;z-index:2}
+.step:hover{border-color:rgba(47,139,255,.5);transform:translateY(-4px)}
+.step .num{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:12px;box-shadow:0 6px 16px rgba(47,139,255,.4)}
+.step h4{font-size:.95rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.8rem}
+.info-card{background:linear-gradient(160deg,var(--card),#0b1329);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:18px}
+.info-card h3{color:var(--blue);margin-bottom:10px;font-size:1.1rem}
+.info-card p,.info-card li{color:var(--silver);font-size:.9rem}
+.info-card ul{padding-left:20px;margin-top:8px}
+.info-card li{margin-bottom:6px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;transition:.2s}
+.contact-item:hover{border-color:rgba(47,139,255,.5);transform:translateY(-4px)}
+.contact-item .ico{font-size:1.6rem;margin-bottom:10px}
+.contact-item h4{font-size:.95rem;margin-bottom:4px}
+.contact-item p{color:var(--muted);font-size:.82rem}
+footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;background:rgba(7,11,22,.6);position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:24px}
+.footer-grid h4{font-size:.9rem;margin-bottom:12px;color:var(--blue);letter-spacing:.5px}
+.footer-grid p,.footer-grid a{color:var(--muted);font-size:.84rem;display:block;margin-bottom:6px;cursor:pointer}
+.footer-grid a:hover{color:var(--white)}
+.footer-bottom{text-align:center;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);padding-top:18px}
+.login-box{max-width:400px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.login-box h2{text-align:center;margin-bottom:6px}
+.login-box p{text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:22px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.admin-top h2{font-size:1.3rem}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--silver);font-weight:700;font-size:.85rem;cursor:pointer;transition:.2s;user-select:none;touch-action:manipulation}
+.tab.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.admin-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.admin-table th,.admin-table td{padding:11px 12px;text-align:left;font-size:.82rem;border-bottom:1px solid var(--line)}
+.admin-table th{background:rgba(47,139,255,.12);color:var(--blue);font-weight:800;font-size:.72rem;text-transform:uppercase}
+.admin-table td{color:var(--silver)}
+.admin-table .actions{display:flex;gap:6px;flex-wrap:wrap}
+.badge-status{padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:800;display:inline-block}
+.badge-aktif{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+.badge-nonaktif{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.4)}
+.badge-pending{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+.badge-proses{background:rgba(47,139,255,.15);color:#60a5fa;border:1px solid rgba(47,139,255,.4)}
+.badge-selesai{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+.badge-batal{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.4)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input,.toolbar select{background:#0a1124;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--white);font-family:inherit;font-size:.85rem;outline:none}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(520px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 30px 70px rgba(0,0,0,.7);animation:pop .25s ease;position:relative;pointer-events:auto}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.modal h3{margin-bottom:16px;color:var(--blue)}
+.modal .close{float:right;background:none;border:none;color:var(--muted);font-size:1.4rem;line-height:1;padding:0 4px}
+.logo-preview{width:70px;height:70px;border-radius:14px;background:#0a1222;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}
+.logo-preview img{width:100%;height:100%;object-fit:contain;padding:4px}
+.logo-preview span{color:var(--muted);font-size:.7rem;text-align:center;padding:4px}
+.upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:13px 26px;border-radius:12px;font-weight:700;font-size:.88rem;z-index:300;transition:.35s;box-shadow:0 12px 30px rgba(47,139,255,.5);max-width:90%;text-align:center;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero .cta{justify-content:center}
+  .hero p.sub{margin-left:auto;margin-right:auto}
+  .hero-art{order:-1}
+  .games-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .burger{display:block}
+  nav.menu{position:absolute;top:100%;left:0;right:0;background:rgba(7,11,22,.98);flex-direction:column;align-items:stretch;padding:12px 4%;gap:4px;border-bottom:1px solid var(--line);display:none;z-index:70}
+  nav.menu.open{display:flex}
+  nav.menu a{padding:12px 16px}
+  .games-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  section.block{padding:40px 0}
+  .admin-table{font-size:.75rem}
+  .admin-table th,.admin-table td{padding:8px 6px}
+  .table-scroll{overflow-x:auto}
+  .payment-method{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand" id="brandBtn">
+      <div class="logo-wrap" id="logoHeader"></div>
+      <div class="brand-text"><b>LAKBRO</b><span>GAME STORE</span></div>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    <nav class="menu" id="mainMenu">
+      <a data-page="home" class="active">Beranda</a>
+      <a data-page="topup">Top Up Game</a>
+      <a data-page="pricelist">Pricelist</a>
+      <a data-page="cara">Cara Order</a>
+      <a data-page="kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge"><span class="dot"></span> LAKBRO – PLAY MORE, WORRY LESS.</div>
+        <h1>TOP UP GAME <span class="grad">FAVORITMU</span> DI LAKBRO</h1>
+        <p class="sub">Proses cepat, harga bersahabat, dan aman. Pilih game, pilih nominal, isi data, lalu pesan langsung via WhatsApp. Tanpa ribet.</p>
+        <div class="cta">
+          <button class="btn btn-primary" data-go="topup">🎮 Mulai Top Up</button>
+          <button class="btn btn-ghost" data-go="pricelist">Lihat Pricelist</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="wolf-glow"></div>
+        <div class="wolf" id="wolfArt"></div>
+      </div>
+    </div>
+  </div>
+  <section class="block">
+    <div class="container">
+      <div class="sec-title"><h2>GAME <span>TERSEDIA</span></h2><p>Pilih game favoritmu dan mulai top up sekarang.</p></div>
+      <div class="games-grid" id="homeGames"><div class="loading">Memuat game</div></div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="container">
+      <div class="sec-title"><h2>KENAPA <span>LAKBRO?</span></h2></div>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="ico">⚡</div><h4>Proses Cepat</h4><p>Pesanan diproses segera setelah pembayaran dikonfirmasi.</p></div>
+        <div class="contact-item"><div class="ico">🛡️</div><h4>Aman & Terpercaya</h4><p>Data pembeli hanya digunakan untuk keperluan top up.</p></div>
+        <div class="contact-item"><div class="ico">💰</div><h4>Harga Bersahabat</h4><p>Harga kompetitif untuk semua nominal top up.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-topup">
+  <section class="block">
+    <div class="container">
+      <div class="sec-title"><h2>PILIH <span>GAME</span></h2><p>Klik game untuk melihat pilihan nominal dan melakukan pemesanan.</p></div>
+      <div class="games-grid" id="topupGames"><div class="loading">Memuat game</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-produk">
+  <section class="block">
+    <div class="container" id="produkContainer"><div class="loading">Memuat produk</div></div>
+  </section>
+</div>
+
+<div class="page" id="page-pricelist">
+  <section class="block">
+    <div class="container">
+      <div class="sec-title"><h2>PRICELIST <span>TERBARU</span></h2><p>Daftar harga nominal top up untuk semua game yang tersedia.</p></div>
+      <div id="pricelistContainer"><div class="loading">Memuat pricelist</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-cara">
+  <section class="block">
+    <div class="container">
+      <div class="sec-title"><h2>CARA <span>ORDER</span></h2><p>Ikuti langkah mudah berikut untuk melakukan top up.</p></div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h4>Pilih Game</h4><p>Pilih game yang ingin kamu top up.</p></div>
+        <div class="step"><div class="num">2</div><h4>Pilih Nominal</h4><p>Pilih nominal top up yang diinginkan.</p></div>
+        <div class="step"><div class="num">3</div><h4>Isi Data</h4><p>Masukkan ID game, Server ID (jika ada), dan nomor WhatsApp pembeli.</p></div>
+        <div class="step"><div class="num">4</div><h4>Pesan & Bayar</h4><p>Kirim pesan otomatis ke WhatsApp LAKBRO, lalu transfer sesuai instruksi pembayaran.</p></div>
+        <div class="step"><div class="num">5</div><h4>Tunggu Diproses</h4><p>Pesanan diproses setelah pembayaran dikonfirmasi.</p></div>
+      </div>
+      <div class="info-card" style="margin-top:26px">
+        <h3>Catatan Penting</h3>
+        <ul>
+          <li>Pastikan data yang diisi sudah benar sebelum mengirim pesan.</li>
+          <li>Pembayaran dilakukan melalui instruksi pembayaran yang tertera di halaman produk.</li>
+          <li>Kirim bukti transfer ke WhatsApp LAKBRO agar pesanan segera diproses.</li>
+          <li>Simpan bukti pesanan dan pembayaran sampai proses selesai.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-kontak">
+  <section class="block">
+    <div class="container">
+      <div class="sec-title"><h2>KONTAK <span>LAKBRO</span></h2><p>Butuh bantuan? Hubungi kami melalui kanal berikut.</p></div>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="ico">💬</div><h4>WhatsApp</h4><p>0857-8238-4104</p></div>
+        <div class="contact-item"><div class="ico">📧</div><h4>Email</h4><p>cs@lakbro.gamestore</p></div>
+        <div class="contact-item"><div class="ico">🕒</div><h4>Jam Operasional</h4><p>Setiap hari, 08.00 – 23.00 WIB</p></div>
+      </div>
+      <div class="info-card" style="margin-top:24px">
+        <h3>Tentang LAKBRO</h3>
+        <p><b>LAKBRO GAME STORE</b> adalah layanan top up game profesional dengan slogan <b>"LAKBRO – Play More, Worry Less."</b> Kami menyediakan top up untuk Free Fire, Mobile Legends, dan Roblox dengan proses cepat, aman, dan harga bersahabat.</p>
+      </div>
+      <div class="info-card">
+        <h3>Syarat & Ketentuan</h3>
+        <ul>
+          <li>Data pembeli harus diisi dengan benar. Kesalahan input data menjadi tanggung jawab pembeli.</li>
+          <li>Pesanan diproses setelah pembayaran dikonfirmasi oleh admin.</li>
+          <li>Harga dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.</li>
+          <li>LAKBRO tidak bertanggung jawab atas keterlambatan akibat gangguan server game atau pihak ketiga.</li>
+          <li>Dengan melakukan pemesanan, pembeli dianggap telah membaca dan menyetujui syarat dan ketentuan ini.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-admin">
+  <section class="block">
+    <div class="container">
+      <div id="adminLogin">
+        <div class="login-box">
+          <h2 style="color:var(--blue)">🔐 Admin Login</h2>
+          <p>Masukkan kredensial untuk mengakses dashboard.</p>
+          <div class="field"><label>Username</label><input id="loginUser" placeholder="Username"></div>
+          <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Password"></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:8px" id="btnLogin">Masuk Dashboard</button>
+        </div>
+      </div>
+
+      <div id="adminDashboard" style="display:none">
+        <div class="admin-top">
+          <h2>⚙️ Dashboard Admin</h2>
+          <button class="btn btn-danger btn-sm" id="btnLogout">Logout</button>
+        </div>
+        <div class="tabs">
+          <div class="tab active" data-tab="produk">Kelola Produk</div>
+          <div class="tab" data-tab="game">Kelola Game</div>
+          <div class="tab" data-tab="pembayaran">Pembayaran</div>
+          <div class="tab" data-tab="pesanan">Daftar Pesanan</div>
+        </div>
+
+        <div class="admin-panel active" id="panel-produk">
+          <div class="toolbar"><button class="btn btn-primary btn-sm" id="btnAddProduk">+ Tambah Produk</button></div>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Game</th><th>Nominal</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="adminProdukBody"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="panel-game">
+          <div class="toolbar"><button class="btn btn-primary btn-sm" id="btnAddGame">+ Tambah Game</button></div>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Logo</th><th>Nama Game</th><th>Singkatan</th><th>Warna</th><th>Label ID</th><th>Aksi</th></tr></thead>
+              <tbody id="adminGameBody"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="panel-pembayaran">
+          <div class="info-card" style="margin-bottom:16px">
+            <h3>Instruksi Pembayaran</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Atur metode pembayaran, nomor rekening, dan catatan. Data ini akan tampil di halaman produk dan pesan WhatsApp.</p>
+          </div>
+          <div class="field"><label>Catatan Pembayaran (opsional)</label>
+            <textarea id="payNote" rows="2" placeholder="Contoh: Transfer tepat sesuai total, lalu kirim bukti ke WhatsApp."></textarea>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;flex-wrap:wrap;gap:10px">
+            <h3 style="color:var(--blue);font-size:1rem">Daftar Metode Pembayaran</h3>
+            <button class="btn btn-primary btn-sm" id="btnAddMethod">+ Tambah Metode</button>
+          </div>
+          <div id="paymentMethodsAdmin"><div class="loading">Memuat metode</div></div>
+          <div style="margin-top:18px">
+            <h3 style="color:var(--blue);font-size:1rem;margin-bottom:8px">QRIS (opsional)</h3>
+            <div class="upload-row">
+              <div class="logo-preview" id="qrisPreview"><span>Belum ada QRIS</span></div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <input type="file" id="qrisFile" accept="image/*" style="font-size:.8rem;color:var(--silver)">
+                <button type="button" class="btn btn-ghost btn-sm" id="btnHapusQris">Hapus QRIS</button>
+              </div>
+            </div>
+            <small style="color:var(--muted);font-size:.72rem">Upload gambar QRIS (PNG/JPG). Otomatis dikompres agar muat di Google Sheets.</small>
+          </div>
+          <div style="margin-top:18px">
+            <button class="btn btn-primary" id="btnSavePayment" style="width:100%">💾 Simpan Pengaturan Pembayaran</button>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="panel-pesanan">
+          <div class="toolbar">
+            <select id="filterStatus">
+              <option value="">Semua Status</option>
+              <option>Pending</option><option>Diproses</option><option>Selesai</option><option>Dibatalkan</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Waktu</th><th>Game</th><th>Nominal</th><th>ID Game</th><th>Server ID</th><th>WhatsApp</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="adminPesananBody"><tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <div class="logo-wrap" id="logoFooter"></div>
+          <div class="brand-text"><b>LAKBRO</b><span>GAME STORE</span></div>
+        </div>
+        <p style="color:var(--muted);font-size:.84rem;max-width:300px">LAKBRO – Play More, Worry Less. Layanan top up game profesional untuk Free Fire, Mobile Legends, dan Roblox.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <a data-page="home">Beranda</a>
+        <a data-page="topup">Top Up Game</a>
+        <a data-page="pricelist">Pricelist</a>
+        <a data-page="cara">Cara Order</a>
+        <a data-page="kontak">Kontak</a>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <a data-page="kontak">Tentang LAKBRO</a>
+        <a data-page="kontak">Syarat & Ketentuan</a>
+        <a data-page="cara">Cara Pemesanan</a>
+        <a data-page="admin" style="color:var(--blue);font-weight:700">🔐 Dashboard Admin</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="tahun"></span> LAKBRO GAME STORE. All rights reserved. – Play More, Worry Less.</div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="produkModal">
+  <div class="modal">
+    <button class="close" id="modalClose">✕</button>
+    <h3 id="produkModalTitle">Tambah Produk</h3>
+    <input type="hidden" id="editProdukId">
+    <div class="field"><label>Game</label><select id="fGame"></select></div>
+    <div class="field"><label>Nominal</label><input id="fNominal" placeholder="Contoh: 70 Diamonds"></div>
+    <div class="field"><label>Harga (Rp)</label><input id="fHarga" type="number" placeholder="Contoh: 10000"></div>
+    <div class="field"><label>Status</label><select id="fStatus"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
+    <button class="btn btn-primary" style="width:100%" id="btnSaveProduk">Simpan</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="gameModal">
+  <div class="modal">
+    <button class="close" id="gameModalClose">✕</button>
+    <h3 id="gameModalTitle">Tambah Game</h3>
+    <input type="hidden" id="editGameOldName">
+    <div class="field"><label>Nama Game</label><input id="gNama" placeholder="Contoh: Genshin Impact"></div>
+    <div class="field"><label>Singkatan (2-3 huruf)</label><input id="gShort" placeholder="Contoh: GI" maxlength="3"></div>
+    <div class="field"><label>Warna (hex)</label><input id="gColor" placeholder="Contoh: #2f8bff" value="#2f8bff"></div>
+    <div class="field"><label>Deskripsi Singkat</label><input id="gDesc" placeholder="Contoh: Top up Genesis Crystal Genshin Impact."></div>
+    <div class="field"><label>Label ID Utama</label><input id="gIdLabel" placeholder="Contoh: User ID Mobile Legends"></div>
+    <div class="field"><label>Placeholder ID Utama</label><input id="gIdPh" placeholder="Contoh: 67178"></div>
+    <div class="field">
+      <label>Label Server ID (opsional, khusus game yang butuh Server ID)</label>
+      <input id="gServerLabel" placeholder="Contoh: Server ID (misal 1234)">
+      <small>Kosongkan jika game tidak butuh Server ID (misal Free Fire, Roblox).</small>
+    </div>
+    <div class="field">
+      <label>Placeholder Server ID</label>
+      <input id="gServerPh" placeholder="Contoh: 1234">
+    </div>
+    <div class="field">
+      <label>Logo Game (opsional)</label>
+      <div class="upload-row">
+        <div class="logo-preview" id="gLogoPreview"><span>Belum ada logo</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <input type="file" id="gLogoFile" accept="image/*" style="font-size:.8rem;color:var(--silver)">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnHapusLogo">Hapus Logo</button>
+        </div>
+      </div>
+      <small>Format gambar (PNG/JPG/WebP). Otomatis dikompres ke 160px agar muat di Google Sheets.</small>
+    </div>
+    <div class="field"><label>Ketentuan (satu per baris)</label>
+      <textarea id="gKetentuan" rows="4" placeholder="Masukkan UID dengan benar.&#10;Proses maksimal 1x24 jam.&#10;Tidak menerima refund jika UID salah."></textarea>
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="btnSaveGame">Simpan</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="methodModal">
+  <div class="modal">
+    <button class="close" id="methodModalClose">✕</button>
+    <h3 id="methodModalTitle">Tambah Metode Pembayaran</h3>
+    <input type="hidden" id="editMethodIndex">
+    <div class="field"><label>Nama Metode</label><input id="mName" placeholder="Contoh: DANA / BCA / GoPay"></div>
+    <div class="field"><label>Nomor Tujuan</label><input id="mNumber" placeholder="Contoh: 085782384104"></div>
+    <div class="field"><label>Nama Pemilik</label><input id="mOwner" placeholder="Contoh: LAKBRO Store"></div>
+    <button class="btn btn-primary" style="width:100%" id="btnSaveMethod">Simpan</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbz-qg6idFSn6SYHfS0Crtg9_z9QCiYYGR57hekd52wI4JGJcw3Z7mE39DIjavVIPlw5bw/exec";
+const WA_NUMBER = "6285782384104";
+
+const LOGO_SVG = `<img src="logo.png" alt="Logo LAKBRO" style="width:100%;height:100%;object-fit:contain">`;
+const WOLF_SVG = `<img src="wolf.png" alt="Maskot Serigala LAKBRO" style="width:100%;height:100%;object-fit:contain">`;
+
+let PRODUCTS = [];
+let GAMES = {};
+let PAYMENT = {note:"", qris:"", methods:[]};
+let ORDERS = [];
+let currentGame = "";
+let selectedNominal = null;
+let pendingLogoData = "";
+let pendingQrisData = "";
+
+/* Buang karakter yang bisa menyusupkan HTML/skrip */
+const GANTI = {'<':'‹','>':'›','"':'”',"'":'’','`':'’'};
+function bersih(v){
+  if(typeof v === 'string') return v.replace(/[<>"'`]/g, c=>GANTI[c]);
+  if(Array.isArray(v)) return v.map(bersih);
+  if(v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k,x])=>[bersih(k), bersih(x)]));
+  return v;
+}
+const getToken = () => sessionStorage.getItem('lakbro_token') || '';
+
+async function apiGet(action){
+  const res = await fetch(API_URL + '?action=' + encodeURIComponent(action));
+  return bersih(await res.json());
+}
+async function apiPost(action, body){
+  const res = await fetch(API_URL + '?action=' + encodeURIComponent(action), {
+    method: 'POST',
+    body: JSON.stringify({...body, token: getToken()}),
+    headers: {'Content-Type':'text/plain;charset=utf-8'}
+  });
+  const data = bersih(await res.json());
+  if(data.error === 'SESI_HABIS'){
+    sessionStorage.removeItem('lakbro_token');
+    checkAdminSession();
+    data.error = 'Sesi habis, silakan login lagi';
+  }
+  return data;
+}
+async function loadOrders(){
+  if(!getToken()) return;
+  try{
+    const res = await apiPost('getOrders', {});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    ORDERS = res.orders || [];
+    renderAdminPesanan();
+  }catch(err){ toast('Gagal memuat pesanan: ' + err.message); }
+}
+
+async function loadAllData(){
+  try{
+    const res = await apiGet('getAll');
+    if(!res.ok) throw new Error(res.error || 'Gagal memuat data');
+    PRODUCTS = res.products || [];
+    GAMES = res.games || {};
+    PAYMENT = res.payment || {note:"", qris:"", methods:[]};
+  }catch(err){
+    console.error('Load error:', err);
+    toast('Gagal memuat data. Cek koneksi / API URL.');
+  }
+}
+
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast'); if(!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+function go(page, param){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target = document.getElementById('page-'+page);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('nav.menu a').forEach(a=>a.classList.toggle('active', a.dataset.page === page));
+  const menu = document.getElementById('mainMenu'); if(menu) menu.classList.remove('open');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(page==='home') renderHomeGames();
+  if(page==='topup') renderTopupGames();
+  if(page==='pricelist') renderPricelist();
+  if(page==='produk') renderProdukPage(param);
+  if(page==='admin') checkAdminSession();
+}
+
+function logoGame(g){
+  const m = GAMES[g] || {color:"#2f8bff", short:"?"};
+  if(m.logo) return `<div class="game-logo" style="background:#0a1222;border:1px solid rgba(255,255,255,.15)"><img src="${m.logo}" alt="Logo ${g}"></div>`;
+  return `<div class="game-logo" style="background:linear-gradient(135deg,${m.color},#0a1222);border:1px solid rgba(255,255,255,.15)"><span style="font-weight:900;font-size:1.2rem;letter-spacing:1px">${m.short}</span></div>`;
+}
+function miniLogo(g){
+  const m = GAMES[g] || {color:"#2f8bff", short:"?"};
+  if(m.logo) return `<span class="mini-logo" style="background:#0a1222"><img src="${m.logo}" alt="${g}"></span>`;
+  return `<span class="mini-logo" style="background:linear-gradient(135deg,${m.color},#0a1222)">${m.short}</span>`;
+}
+function gameNames(){ return Object.keys(GAMES); }
+function minPrice(g, ps){
+  const a = ps.filter(p=>p.game===g && p.aktif);
+  return a.length ? Math.min(...a.map(p=>p.harga)) : 0;
+}
+function gameCardsHTML(){
+  return gameNames().map(g=>{
+    const m = GAMES[g];
+    return `<div class="game-card" data-game="${g}">${logoGame(g)}<h3>${g}</h3><p>${m.desc||""}</p><div class="price-from">Mulai <b>Rp ${minPrice(g,PRODUCTS).toLocaleString('id-ID')}</b></div></div>`;
+  }).join('');
+}
+function bindGameCards(container){
+  container.querySelectorAll('.game-card').forEach(c=>{
+    c.addEventListener('click', ()=>go('produk', c.dataset.game));
+  });
+}
+function renderHomeGames(){
+  const el = document.getElementById('homeGames'); if(!el) return;
+  if(!gameNames().length){ el.innerHTML = '<div class="loading">Memuat game</div>'; return; }
+  el.innerHTML = gameCardsHTML();
+  bindGameCards(el);
+}
+function renderTopupGames(){
+  const el = document.getElementById('topupGames'); if(!el) return;
+  if(!gameNames().length){ el.innerHTML = '<div class="loading">Memuat game</div>'; return; }
+  el.innerHTML = gameCardsHTML();
+  bindGameCards(el);
+}
+
+function renderProdukPage(game){
+  currentGame = game;
+  selectedNominal = null;
+  const ps = PRODUCTS.filter(p=>p.game===game && p.aktif);
+  const m = GAMES[game] || {desc:"", idLabel:"ID Game", idPh:"", ketentuan:[]};
+  const needsServer = !!(m.serverLabel && m.serverLabel.trim() !== "");
+  const c = document.getElementById('produkContainer');
+  c.innerHTML = `
+    <button class="btn btn-ghost btn-sm" id="backTopup" style="margin-bottom:18px">← Kembali ke Top Up Game</button>
+    <div class="product-head">${logoGame(game)}<div><h1>Top Up ${game}</h1><p>${m.desc||""}</p></div></div>
+    <div class="info-card" style="margin-bottom:20px"><h3>1. Pilih Nominal</h3>
+      <div class="nominal-grid" id="nominalGrid">
+        ${ps.length ? ps.map(p=>`<div class="nominal" data-id="${p.id}"><div class="name">${p.nominal}</div><div class="price">Rp ${p.harga.toLocaleString('id-ID')}</div></div>`).join('') : '<p style="color:var(--muted)">Belum ada nominal tersedia.</p>'}
+      </div>
+    </div>
+    <div class="info-card"><h3>2. Isi Data Pembeli</h3>
+      <div class="form-grid">
+        <div class="field"><label>${m.idLabel||"ID Game"}</label><input id="gameId" placeholder="${m.idPh||""}"></div>
+        ${needsServer ? `<div class="field"><label>${m.serverLabel}</label><input id="serverId" placeholder="${m.serverPh||""}"></div>` : ``}
+        <div class="field"><label>Nomor WhatsApp Pembeli</label><input id="buyerPhone" placeholder="Contoh: 08123456789"></div>
+      </div>
+      <div class="ketentuan"><h4>📌 Ketentuan ${game}</h4><ul>${(m.ketentuan||[]).map(k=>`<li>${k}</li>`).join('')}</ul></div>
+    </div>
+    <div class="summary">
+      <h3>3. Ringkasan Pesanan</h3>
+      <div class="summary-row"><span>Game</span><span>${game}</span></div>
+      <div class="summary-row"><span>Nominal</span><span id="sumNominal">—</span></div>
+      <div class="summary-row"><span>Harga</span><span id="sumHarga">—</span></div>
+      <div class="summary-row"><span>${m.idLabel||"ID Game"}</span><span id="sumId">—</span></div>
+      ${needsServer ? `<div class="summary-row"><span>${m.serverLabel}</span><span id="sumServer">—</span></div>` : ``}
+      <div class="summary-row"><span>WhatsApp Pembeli</span><span id="sumPhone">—</span></div>
+      <div class="summary-total"><span>Total</span><b id="sumTotal">—</b></div>
+    </div>
+    ${renderPaymentBox()}
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btnCheckout">📱 Pesan Sekarang via WhatsApp</button>
+      <button class="btn btn-ghost" id="btnReset">Reset</button>
+    </div>
+    <p style="color:var(--muted);font-size:.78rem;margin-top:12px">*Tombol checkout membuka WhatsApp LAKBRO dengan pesan otomatis berisi detail pesanan + instruksi pembayaran.</p>
+  `;
+  c.querySelector('#backTopup').addEventListener('click', ()=>go('topup'));
+  c.querySelectorAll('.nominal').forEach(n=>{
+    n.addEventListener('click', ()=>{
+      selectedNominal = Number(n.dataset.id);
+      c.querySelectorAll('.nominal').forEach(x=>x.classList.remove('selected'));
+      n.classList.add('selected');
+      updateSummary();
+    });
+  });
+  ['gameId','buyerPhone','serverId'].forEach(id=>{
+    const el = c.querySelector('#'+id);
+    if(el) el.addEventListener('input', updateSummary);
+  });
+  c.querySelector('#btnCheckout').addEventListener('click', checkout);
+  c.querySelector('#btnReset').addEventListener('click', ()=>{
+    selectedNominal = null;
+    c.querySelectorAll('.nominal').forEach(x=>x.classList.remove('selected'));
+    ['gameId','buyerPhone','serverId'].forEach(id=>{ const el = c.querySelector('#'+id); if(el) el.value=''; });
+    updateSummary();
+  });
+  c.querySelectorAll('.pm-copy').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const text = btn.dataset.copy || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(()=>toast('Nomor disalin: ' + text));
+      } else {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        toast('Nomor disalin: ' + text);
+      }
+    });
+  });
+}
+
+function renderPaymentBox(){
+  const pay = PAYMENT || {methods:[], qris:"", note:""};
+  const methods = pay.methods || [];
+  if(!methods.length && !pay.qris && !pay.note){
+    return `<div class="payment-box"><h3>💳 Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
+  }
+  const methodsHTML = methods.map(m=>`
+    <div class="payment-method">
+      <div class="pm-info">
+        <span class="pm-name">${m.name||'-'}</span>
+        <span class="pm-number">${m.number||'-'}</span>
+        <span class="pm-owner">a.n. ${m.owner||'-'}</span>
+      </div>
+      <button class="pm-copy" data-copy="${(m.number||'').replace(/"/g,'&quot;')}">📋 Salin</button>
+    </div>
+  `).join('');
+  const qrisHTML = pay.qris ? `<div class="payment-qris"><img src="${pay.qris}" alt="QRIS"><p>Scan QRIS di atas untuk membayar</p></div>` : '';
+  const noteHTML = pay.note ? `<div class="payment-note"><b>Catatan:</b> ${pay.note}</div>` : '';
+  return `<div class="payment-box"><h3>💳 Instruksi Pembayaran</h3>${methodsHTML || '<p style="color:var(--muted);font-size:.85rem">Belum ada metode pembayaran.</p>'}${qrisHTML}${noteHTML}</div>`;
+}
+
+function updateSummary(){
+  const p = PRODUCTS.find(x=>x.id === selectedNominal);
+  const val = id => { const e = document.getElementById(id); return e && e.value.trim() ? e.value.trim() : '—'; };
+  const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  set('sumNominal', p ? p.nominal : '—');
+  set('sumHarga', p ? 'Rp ' + p.harga.toLocaleString('id-ID') : '—');
+  set('sumId', val('gameId'));
+  const sumServer = document.getElementById('sumServer');
+  if(sumServer) set('sumServer', val('serverId'));
+  set('sumPhone', val('buyerPhone'));
+  set('sumTotal', p ? 'Rp ' + p.harga.toLocaleString('id-ID') : '—');
+}
+
+async function checkout(){
+  const p = PRODUCTS.find(x=>x.id === selectedNominal);
+  if(!p){ toast('Pilih nominal terlebih dahulu!'); return; }
+  const gid = document.getElementById('gameId').value.trim();
+  const phone = document.getElementById('buyerPhone').value.trim();
+  const m = GAMES[currentGame] || {idLabel:"ID Game"};
+  const needsServer = !!(m.serverLabel && m.serverLabel.trim() !== "");
+  const sid = needsServer ? (document.getElementById('serverId')?.value.trim() || '') : '';
+  if(!gid){ toast('Isi ' + (m.idLabel || 'ID Game') + '!'); return; }
+  if(needsServer && !sid){ toast('Isi ' + (m.serverLabel || 'Server ID') + '!'); return; }
+  if(!phone){ toast('Isi nomor WhatsApp pembeli!'); return; }
+
+  const order = {
+    id: Date.now(),
+    waktu: new Date().toLocaleString('id-ID'),
+    game: currentGame,
+    nominal: p.nominal,
+    harga: p.harga,
+    gameId: gid,
+    serverId: sid,
+    phone: phone,
+    status: "Pending",
+    extra: ""
+  };
+
+  try{
+    const res = await apiPost('addOrder', {order});
+    if(!res.ok) throw new Error(res.error || 'Gagal simpan');
+    ORDERS.push(order);
+  }catch(err){
+    toast('Gagal simpan pesanan: ' + err.message);
+    return;
+  }
+
+  const pay = PAYMENT || {};
+  let payMsg = '';
+  if(pay.methods && pay.methods.length){
+    payMsg += `%0A*INSTRUKSI PEMBAYARAN:*%0A`;
+    pay.methods.forEach(mm=>{ payMsg += `• ${mm.name}: ${mm.number} (a.n. ${mm.owner})%0A`; });
+  }
+  if(pay.qris) payMsg += `%0A💳 QRIS tersedia — minta ke admin atau cek di halaman produk.%0A`;
+  if(pay.note) payMsg += `%0A📝 Catatan: ${pay.note}%0A`;
+
+  const serverLine = needsServer ? `🖥️ ${m.serverLabel}: ${sid}%0A` : '';
+
+  const msg =
+    `*PESANAN BARU – LAKBRO GAME STORE*%0A` +
+    `================================%0A` +
+    `🎮 Game: ${currentGame}%0A` +
+    `💎 Nominal: ${p.nominal}%0A` +
+    `💰 Harga: Rp ${p.harga.toLocaleString('id-ID')}%0A` +
+    `🆔 ${m.idLabel}: ${gid}%0A` +
+    serverLine +
+    `📱 WhatsApp Pembeli: ${phone}%0A` +
+    `================================%0A` +
+    payMsg +
+    `================================%0A` +
+    `Mohon diproses ya. Terima kasih! 🙏`;
+
+  const waNumber = WA_NUMBER.startsWith('0') ? '62' + WA_NUMBER.slice(1) : WA_NUMBER;
+  const teks = encodeURIComponent(msg.replace(/%0A/g, '\n'));
+  window.open(`https://wa.me/${waNumber}?text=${teks}`, '_blank');
+  toast('Pesanan tersimpan! Lanjutkan di WhatsApp.');
+  document.getElementById('btnReset').click();
+}
+
+function renderPricelist(){
+  const c = document.getElementById('pricelistContainer'); if(!c) return;
+  if(!gameNames().length){ c.innerHTML = '<div class="loading">Memuat pricelist</div>'; return; }
+  c.innerHTML = gameNames().map(g=>{
+    const arr = PRODUCTS.filter(p=>p.game===g && p.aktif);
+    return `<div class="price-group"><h3>${miniLogo(g)}Pricelist ${g}</h3>
+      <table class="price-table"><thead><tr><th>Nominal</th><th>Harga</th></tr></thead><tbody>
+        ${arr.length ? arr.map(p=>`<tr><td>${p.nominal}</td><td>Rp ${p.harga.toLocaleString('id-ID')}</td></tr>`).join('') : '<tr><td colspan="2" style="text-align:center;color:var(--muted)">Belum ada produk aktif</td></tr>'}
+      </tbody></table></div>`;
+  }).join('');
+}
+
+function checkAdminSession(){
+  const logged = !!getToken();
+  const l = document.getElementById('adminLogin'), d = document.getElementById('adminDashboard');
+  if(l) l.style.display = logged ? 'none' : 'block';
+  if(d) d.style.display = logged ? 'block' : 'none';
+  if(logged){ renderAdminProduk(); renderAdminGame(); renderAdminPayment(); loadOrders(); }
+}
+async function adminLogin(){
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  try{
+    const res = await apiPost('login', {user, pass});
+    if(!res.ok) throw new Error(res.error || 'Login gagal');
+    sessionStorage.setItem('lakbro_token', res.token);
+    document.getElementById('loginPass').value = '';
+    checkAdminSession();
+    toast('Login berhasil!');
+  }catch(err){ toast(err.message); }
+}
+function adminLogout(){
+  apiPost('logout', {}).catch(()=>{});
+  sessionStorage.removeItem('lakbro_token');
+  ORDERS = [];
+  document.getElementById('adminPesananBody').innerHTML = '';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+  checkAdminSession();
+  toast('Logout berhasil');
+}
+function adminTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  const panel = document.getElementById('panel-'+name); if(panel) panel.classList.add('active');
+}
+
+function renderAdminProduk(){
+  const body = document.getElementById('adminProdukBody'); if(!body) return;
+  if(!PRODUCTS.length){ body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">Belum ada produk</td></tr>'; return; }
+  body.innerHTML = PRODUCTS.map(p=>`
+    <tr>
+      <td>${p.game}</td><td>${p.nominal}</td><td>Rp ${p.harga.toLocaleString('id-ID')}</td>
+      <td><span class="badge-status ${p.aktif?'badge-aktif':'badge-nonaktif'}">${p.aktif?'Aktif':'Nonaktif'}</span></td>
+      <td><div class="actions">
+        <button class="btn btn-ghost btn-sm" data-edit="${p.id}">Edit</button>
+        <button class="btn btn-danger btn-sm" data-del="${p.id}">Hapus</button>
+        <button class="btn btn-ghost btn-sm" data-tog="${p.id}">${p.aktif?'Nonaktifkan':'Aktifkan'}</button>
+      </div></td>
+    </tr>
+  `).join('');
+  body.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openProdukModal(Number(b.dataset.edit))));
+  body.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>hapusProduk(Number(b.dataset.del))));
+  body.querySelectorAll('[data-tog]').forEach(b=>b.addEventListener('click',()=>toggleAktif(Number(b.dataset.tog))));
+}
+function fillGameOptions(selected){
+  const sel = document.getElementById('fGame'); if(!sel) return;
+  sel.innerHTML = gameNames().map(n=>`<option ${n===selected?'selected':''}>${n}</option>`).join('');
+}
+function openProdukModal(id){
+  const modal = document.getElementById('produkModal'); if(!modal) return;
+  if(id){
+    const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+    document.getElementById('produkModalTitle').textContent = 'Edit Produk';
+    document.getElementById('editProdukId').value = p.id;
+    fillGameOptions(p.game);
+    document.getElementById('fNominal').value = p.nominal;
+    document.getElementById('fHarga').value = p.harga;
+    document.getElementById('fStatus').value = p.aktif ? 'true' : 'false';
+  } else {
+    document.getElementById('produkModalTitle').textContent = 'Tambah Produk';
+    document.getElementById('editProdukId').value = '';
+    fillGameOptions();
+    document.getElementById('fNominal').value = '';
+    document.getElementById('fHarga').value = '';
+    document.getElementById('fStatus').value = 'true';
+  }
+  modal.classList.add('show');
+}
+function closeProdukModal(){ const modal = document.getElementById('produkModal'); if(modal) modal.classList.remove('show'); }
+
+async function saveProduk(){
+  const id = document.getElementById('editProdukId').value;
+  const game = document.getElementById('fGame').value;
+  const nominal = document.getElementById('fNominal').value.trim();
+  const harga = Number(document.getElementById('fHarga').value);
+  const aktif = document.getElementById('fStatus').value === 'true';
+  if(!nominal){ toast('Nominal wajib diisi!'); return; }
+  if(!harga || harga < 1){ toast('Harga tidak valid!'); return; }
+  if(!game){ toast('Game wajib dipilih!'); return; }
+  let ps = PRODUCTS.slice();
+  if(id){
+    const i = ps.findIndex(p=>p.id === Number(id));
+    if(i >= 0) ps[i] = {...ps[i], game, nominal, harga, aktif};
+  } else {
+    const nid = ps.length ? Math.max(...ps.map(p=>p.id)) + 1 : 1;
+    ps.push({id: nid, game, nominal, harga, aktif});
+  }
+  try{
+    const res = await apiPost('saveProducts', {products: ps});
+    if(!res.ok) throw new Error(res.error || 'Gagal simpan');
+    PRODUCTS = ps;
+    closeProdukModal();
+    renderAdminProduk();
+    renderPricelist();
+    toast('Produk disimpan!');
+  }catch(err){ toast('Gagal simpan: ' + err.message); }
+}
+async function hapusProduk(id){
+  if(!confirm('Yakin hapus produk ini?')) return;
+  const ps = PRODUCTS.filter(p=>p.id !== id);
+  try{
+    const res = await apiPost('saveProducts', {products: ps});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    PRODUCTS = ps;
+    renderAdminProduk();
+    renderPricelist();
+    toast('Produk dihapus');
+  }catch(err){ toast('Gagal hapus: ' + err.message); }
+}
+async function toggleAktif(id){
+  let ps = PRODUCTS.slice();
+  const i = ps.findIndex(p=>p.id === id); if(i < 0) return;
+  ps[i] = {...ps[i], aktif: !ps[i].aktif};
+  try{
+    const res = await apiPost('saveProducts', {products: ps});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    PRODUCTS = ps;
+    renderAdminProduk();
+    renderPricelist();
+    toast(ps[i].aktif ? 'Produk diaktifkan' : 'Produk dinonaktifkan');
+  }catch(err){ toast('Gagal: ' + err.message); }
+}
+
+function renderAdminGame(){
+  const body = document.getElementById('adminGameBody'); if(!body) return;
+  if(!gameNames().length){ body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">Belum ada game</td></tr>'; return; }
+  body.innerHTML = gameNames().map(name=>{
+    const m = GAMES[name];
+    const logoPreview = m.logo
+      ? `<div style="width:40px;height:40px;border-radius:9px;overflow:hidden;background:#0a1222;border:1px solid var(--line)"><img src="${m.logo}" style="width:100%;height:100%;object-fit:contain;padding:2px"></div>`
+      : `<div style="width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,${m.color||'#2f8bff'},#0a1222);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem">${m.short||'?'}</div>`;
+    return `<tr>
+      <td>${logoPreview}</td><td>${name}</td><td>${m.short||'-'}</td>
+      <td><span style="display:inline-block;width:18px;height:18px;border-radius:5px;background:${m.color||'#2f8bff'};vertical-align:middle;margin-right:6px"></span>${m.color||'-'}</td>
+      <td>${m.idLabel||'-'}${m.serverLabel ? `<br><small style="color:var(--blue)">+ ${m.serverLabel}</small>` : ''}</td>
+      <td><div class="actions">
+        <button class="btn btn-ghost btn-sm" data-editgame="${name}">Edit</button>
+        <button class="btn btn-danger btn-sm" data-delgame="${name}">Hapus</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  body.querySelectorAll('[data-editgame]').forEach(b=>b.addEventListener('click',()=>openGameModal(b.dataset.editgame)));
+  body.querySelectorAll('[data-delgame]').forEach(b=>b.addEventListener('click',()=>hapusGame(b.dataset.delgame)));
+}
+function setLogoPreview(dataUrl){
+  const p = document.getElementById('gLogoPreview'); if(!p) return;
+  p.innerHTML = dataUrl ? `<img src="${dataUrl}" alt="Preview logo">` : `<span>Belum ada logo</span>`;
+}
+function openGameModal(oldName){
+  const modal = document.getElementById('gameModal'); if(!modal) return;
+  pendingLogoData = "";
+  const fileInput = document.getElementById('gLogoFile'); if(fileInput) fileInput.value = '';
+  if(oldName && GAMES[oldName]){
+    const m = GAMES[oldName];
+    document.getElementById('gameModalTitle').textContent = 'Edit Game';
+    document.getElementById('editGameOldName').value = oldName;
+    document.getElementById('gNama').value = oldName;
+    document.getElementById('gShort').value = m.short||'';
+    document.getElementById('gColor').value = m.color||'#2f8bff';
+    document.getElementById('gDesc').value = m.desc||'';
+    document.getElementById('gIdLabel').value = m.idLabel||'';
+    document.getElementById('gIdPh').value = m.idPh||'';
+    document.getElementById('gServerLabel').value = m.serverLabel||'';
+    document.getElementById('gServerPh').value = m.serverPh||'';
+    document.getElementById('gKetentuan').value = (m.ketentuan||[]).join('\n');
+    pendingLogoData = m.logo || "";
+    setLogoPreview(pendingLogoData);
+  } else {
+    document.getElementById('gameModalTitle').textContent = 'Tambah Game';
+    document.getElementById('editGameOldName').value = '';
+    document.getElementById('gNama').value = '';
+    document.getElementById('gShort').value = '';
+    document.getElementById('gColor').value = '#2f8bff';
+    document.getElementById('gDesc').value = '';
+    document.getElementById('gIdLabel').value = 'ID Game';
+    document.getElementById('gIdPh').value = '';
+    document.getElementById('gServerLabel').value = '';
+    document.getElementById('gServerPh').value = '';
+    document.getElementById('gKetentuan').value = 'Pastikan ID yang diisi sudah benar.\nProses maksimal 1x24 jam setelah pembayaran dikonfirmasi.\nTidak menerima refund jika ID salah.';
+    setLogoPreview("");
+  }
+  modal.classList.add('show');
+}
+function closeGameModal(){ const modal = document.getElementById('gameModal'); if(modal) modal.classList.remove('show'); }
+
+function handleLogoFile(e){
+  const file = e.target.files && e.target.files[0]; if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('File harus berupa gambar!'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxSize = 160;
+      let w = img.width, h = img.height;
+      if(w > h){ if(w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; } }
+      else { if(h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; } }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.7);
+      pendingLogoData = compressed;
+      setLogoPreview(pendingLogoData);
+    };
+    img.onerror = ()=>toast('Gagal memproses gambar.');
+    img.src = ev.target.result;
+  };
+  reader.onerror = ()=>toast('Gagal baca gambar.');
+  reader.readAsDataURL(file);
+}
+
+async function saveGame(){
+  const oldName = document.getElementById('editGameOldName').value;
+  const nama = document.getElementById('gNama').value.trim();
+  const short = document.getElementById('gShort').value.trim().toUpperCase() || nama.slice(0,2).toUpperCase();
+  const color = document.getElementById('gColor').value.trim() || '#2f8bff';
+  const desc = document.getElementById('gDesc').value.trim();
+  const idLabel = document.getElementById('gIdLabel').value.trim() || 'ID Game';
+  const idPh = document.getElementById('gIdPh').value.trim();
+  const serverLabel = document.getElementById('gServerLabel').value.trim();
+  const serverPh = document.getElementById('gServerPh').value.trim();
+  const ketentuan = document.getElementById('gKetentuan').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const logo = pendingLogoData || "";
+  if(!nama){ toast('Nama game wajib diisi!'); return; }
+  let games = JSON.parse(JSON.stringify(GAMES));
+  let ps = PRODUCTS.slice();
+  const gameObj = {color, short, desc, idLabel, idPh, serverLabel, serverPh, ketentuan, logo};
+  if(oldName){
+    if(oldName !== nama){
+      if(games[nama]){ toast('Nama game sudah ada!'); return; }
+      games[nama] = gameObj;
+      delete games[oldName];
+      ps = ps.map(p=>p.game===oldName ? {...p, game: nama} : p);
+    } else {
+      games[nama] = gameObj;
+    }
+  } else {
+    if(games[nama]){ toast('Nama game sudah ada!'); return; }
+    games[nama] = gameObj;
+  }
+  try{
+    const r1 = await apiPost('saveGames', {games});
+    if(!r1.ok) throw new Error(r1.error || 'Gagal simpan game');
+    if(oldName && oldName !== nama){
+      const r2 = await apiPost('saveProducts', {products: ps});
+      if(!r2.ok) throw new Error(r2.error || 'Gagal simpan produk');
+    }
+    GAMES = games;
+    PRODUCTS = ps;
+    closeGameModal();
+    renderAdminGame();
+    renderAdminProduk();
+    renderPricelist();
+    renderHomeGames();
+    renderTopupGames();
+    toast('Game disimpan!');
+  }catch(err){ toast('Gagal simpan: ' + err.message); }
+}
+async function hapusGame(name){
+  if(!confirm(`Hapus game "${name}" beserta semua produknya?`)) return;
+  let games = JSON.parse(JSON.stringify(GAMES));
+  delete games[name];
+  const ps = PRODUCTS.filter(p=>p.game !== name);
+  try{
+    const r1 = await apiPost('saveGames', {games});
+    if(!r1.ok) throw new Error(r1.error || 'Gagal');
+    const r2 = await apiPost('saveProducts', {products: ps});
+    if(!r2.ok) throw new Error(r2.error || 'Gagal');
+    GAMES = games; PRODUCTS = ps;
+    renderAdminGame(); renderAdminProduk(); renderPricelist(); renderHomeGames(); renderTopupGames();
+    toast('Game dihapus');
+  }catch(err){ toast('Gagal hapus: ' + err.message); }
+}
+
+function renderAdminPayment(){
+  pendingQrisData = PAYMENT.qris || "";
+  const noteEl = document.getElementById('payNote'); if(noteEl) noteEl.value = PAYMENT.note || '';
+  const qp = document.getElementById('qrisPreview');
+  if(qp) qp.innerHTML = PAYMENT.qris ? `<img src="${PAYMENT.qris}" alt="QRIS">` : `<span>Belum ada QRIS</span>`;
+  const fileEl = document.getElementById('qrisFile'); if(fileEl) fileEl.value = '';
+  const wrap = document.getElementById('paymentMethodsAdmin'); if(!wrap) return;
+  const methods = PAYMENT.methods || [];
+  if(!methods.length){ wrap.innerHTML = '<p style="color:var(--muted);font-size:.85rem">Belum ada metode pembayaran. Klik "+ Tambah Metode".</p>'; return; }
+  wrap.innerHTML = methods.map((m,i)=>`
+    <div class="payment-method" style="margin-bottom:10px">
+      <div class="pm-info"><span class="pm-name">${m.name||'-'}</span><span class="pm-number">${m.number||'-'}</span><span class="pm-owner">a.n. ${m.owner||'-'}</span></div>
+      <div class="actions" style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" data-editmethod="${i}">Edit</button>
+        <button class="btn btn-danger btn-sm" data-delmethod="${i}">Hapus</button>
+      </div>
+    </div>
+  `).join('');
+  wrap.querySelectorAll('[data-editmethod]').forEach(b=>b.addEventListener('click',()=>openMethodModal(Number(b.dataset.editmethod))));
+  wrap.querySelectorAll('[data-delmethod]').forEach(b=>b.addEventListener('click',()=>hapusMethod(Number(b.dataset.delmethod))));
+}
+function openMethodModal(index){
+  const modal = document.getElementById('methodModal'); if(!modal) return;
+  if(index !== undefined && PAYMENT.methods[index]){
+    const m = PAYMENT.methods[index];
+    document.getElementById('methodModalTitle').textContent = 'Edit Metode';
+    document.getElementById('editMethodIndex').value = index;
+    document.getElementById('mName').value = m.name||'';
+    document.getElementById('mNumber').value = m.number||'';
+    document.getElementById('mOwner').value = m.owner||'';
+  } else {
+    document.getElementById('methodModalTitle').textContent = 'Tambah Metode';
+    document.getElementById('editMethodIndex').value = '';
+    document.getElementById('mName').value = '';
+    document.getElementById('mNumber').value = '';
+    document.getElementById('mOwner').value = '';
+  }
+  modal.classList.add('show');
+}
+function closeMethodModal(){ const modal = document.getElementById('methodModal'); if(modal) modal.classList.remove('show'); }
+async function saveMethod(){
+  const idx = document.getElementById('editMethodIndex').value;
+  const name = document.getElementById('mName').value.trim();
+  const number = document.getElementById('mNumber').value.trim();
+  const owner = document.getElementById('mOwner').value.trim();
+  if(!name){ toast('Nama metode wajib diisi!'); return; }
+  if(!number){ toast('Nomor tujuan wajib diisi!'); return; }
+  if(!owner){ toast('Nama pemilik wajib diisi!'); return; }
+  const pay = JSON.parse(JSON.stringify(PAYMENT));
+  if(idx !== '' && pay.methods[Number(idx)]){
+    pay.methods[Number(idx)] = {name, number, owner};
+  } else {
+    pay.methods.push({name, number, owner});
+  }
+  try{
+    const res = await apiPost('savePayment', {payment: pay});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    PAYMENT = pay;
+    closeMethodModal();
+    renderAdminPayment();
+    toast('Metode disimpan!');
+  }catch(err){ toast('Gagal: ' + err.message); }
+}
+async function hapusMethod(index){
+  if(!confirm('Hapus metode ini?')) return;
+  const pay = JSON.parse(JSON.stringify(PAYMENT));
+  pay.methods.splice(index,1);
+  try{
+    const res = await apiPost('savePayment', {payment: pay});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    PAYMENT = pay;
+    renderAdminPayment();
+    toast('Metode dihapus');
+  }catch(err){ toast('Gagal: ' + err.message); }
+}
+
+function handleQrisFile(e){
+  const file = e.target.files && e.target.files[0]; if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('File harus berupa gambar!'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxSize = 300;
+      let w = img.width, h = img.height;
+      if(w > h){ if(w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; } }
+      else { if(h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; } }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.7);
+      pendingQrisData = compressed;
+      const qp = document.getElementById('qrisPreview');
+      if(qp) qp.innerHTML = `<img src="${pendingQrisData}" alt="QRIS">`;
+    };
+    img.onerror = ()=>toast('Gagal memproses gambar.');
+    img.src = ev.target.result;
+  };
+  reader.onerror = ()=>toast('Gagal baca gambar.');
+  reader.readAsDataURL(file);
+}
+async function savePaymentSetting(){
+  const pay = JSON.parse(JSON.stringify(PAYMENT));
+  pay.note = (document.getElementById('payNote')?.value || '').trim();
+  pay.qris = pendingQrisData || "";
+  try{
+    const res = await apiPost('savePayment', {payment: pay});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    PAYMENT = pay;
+    toast('Pengaturan pembayaran disimpan!');
+  }catch(err){ toast('Gagal: ' + err.message); }
+}
+
+function renderAdminPesanan(){
+  const filter = document.getElementById('filterStatus')?.value || '';
+  let os = ORDERS.slice();
+  if(filter) os = os.filter(o=>o.status === filter);
+  os.sort((a,b)=>b.id - a.id);
+  const body = document.getElementById('adminPesananBody'); if(!body) return;
+  if(!os.length){ body.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Belum ada pesanan</td></tr>'; return; }
+  const bc = {"Pending":"badge-pending","Diproses":"badge-proses","Selesai":"badge-selesai","Dibatalkan":"badge-batal"};
+  body.innerHTML = os.map(o=>`
+    <tr>
+      <td>${o.waktu}</td><td>${o.game}</td><td>${o.nominal}</td><td>${o.gameId}</td>
+      <td>${o.serverId || '-'}</td>
+      <td>${o.phone||'-'}</td>
+      <td>Rp ${o.harga.toLocaleString('id-ID')}</td>
+      <td><span class="badge-status ${bc[o.status]||'badge-pending'}">${o.status}</span></td>
+      <td><div class="actions">
+        <select data-status="${o.id}" style="background:#0a1124;border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:#fff;font-size:.75rem">
+          ${["Pending","Diproses","Selesai","Dibatalkan"].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <button class="btn btn-danger btn-sm" data-delorder="${o.id}">Hapus</button>
+      </div></td>
+    </tr>
+  `).join('');
+  body.querySelectorAll('[data-status]').forEach(s=>s.addEventListener('change',()=>ubahStatus(Number(s.dataset.status), s.value)));
+  body.querySelectorAll('[data-delorder]').forEach(b=>b.addEventListener('click',()=>hapusPesanan(Number(b.dataset.delorder))));
+}
+async function ubahStatus(id, status){
+  try{
+    const res = await apiPost('updateOrder', {id, status});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    const i = ORDERS.findIndex(o=>o.id === id);
+    if(i >= 0) ORDERS[i].status = status;
+    renderAdminPesanan();
+    toast('Status diperbarui');
+  }catch(err){ toast('Gagal: ' + err.message); }
+}
+async function hapusPesanan(id){
+  if(!confirm('Hapus pesanan ini?')) return;
+  try{
+    const res = await apiPost('deleteOrder', {id});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    ORDERS = ORDERS.filter(o=>o.id !== id);
+    renderAdminPesanan();
+    toast('Pesanan dihapus');
+  }catch(err){ toast('Gagal: ' + err.message); }
+}
+
+async function init(){
+  document.getElementById('tahun').textContent = new Date().getFullYear();
+  const lh = document.getElementById('logoHeader'); if(lh) lh.innerHTML = LOGO_SVG;
+  const lf = document.getElementById('logoFooter'); if(lf) lf.innerHTML = LOGO_SVG;
+  const wa = document.getElementById('wolfArt'); if(wa) wa.innerHTML = WOLF_SVG;
+  document.querySelectorAll('nav.menu a').forEach(a=>a.addEventListener('click',()=>go(a.dataset.page)));
+  const burger = document.getElementById('burgerBtn');
+  if(burger) burger.addEventListener('click',()=>document.getElementById('mainMenu').classList.toggle('open'));
+  const brand = document.getElementById('brandBtn'); if(brand) brand.addEventListener('click',()=>go('home'));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  document.querySelectorAll('footer [data-page]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.page)));
+  const btnLogin = document.getElementById('btnLogin'); if(btnLogin) btnLogin.addEventListener('click', adminLogin);
+  const btnLogout = document.getElementById('btnLogout'); if(btnLogout) btnLogout.addEventListener('click', adminLogout);
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>adminTab(t.dataset.tab)));
+  const btnAdd = document.getElementById('btnAddProduk'); if(btnAdd) btnAdd.addEventListener('click',()=>openProdukModal());
+  const btnSave = document.getElementById('btnSaveProduk'); if(btnSave) btnSave.addEventListener('click', saveProduk);
+  const modalClose = document.getElementById('modalClose'); if(modalClose) modalClose.addEventListener('click', closeProdukModal);
+  const modal = document.getElementById('produkModal'); if(modal) modal.addEventListener('click', e=>{ if(e.target.id==='produkModal') closeProdukModal(); });
+  const btnAddGame = document.getElementById('btnAddGame'); if(btnAddGame) btnAddGame.addEventListener('click',()=>openGameModal());
+  const btnSaveGame = document.getElementById('btnSaveGame'); if(btnSaveGame) btnSaveGame.addEventListener('click', saveGame);
+  const gameModalClose = document.getElementById('gameModalClose'); if(gameModalClose) gameModalClose.addEventListener('click', closeGameModal);
+  const gameModal = document.getElementById('gameModal'); if(gameModal) gameModal.addEventListener('click', e=>{ if(e.target.id==='gameModal') closeGameModal(); });
+  const logoFile = document.getElementById('gLogoFile'); if(logoFile) logoFile.addEventListener('change', handleLogoFile);
+  const btnHapusLogo = document.getElementById('btnHapusLogo');
+  if(btnHapusLogo) btnHapusLogo.addEventListener('click', ()=>{ pendingLogoData = ""; setLogoPreview(""); if(logoFile) logoFile.value = ''; });
+  const filterStatus = document.getElementById('filterStatus'); if(filterStatus) filterStatus.addEventListener('change', renderAdminPesanan);
+  ['loginUser','loginPass'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('keydown', e=>{ if(e.key==='Enter') adminLogin(); });
+  });
+  const btnAddMethod = document.getElementById('btnAddMethod'); if(btnAddMethod) btnAddMethod.addEventListener('click', ()=>openMethodModal());
+  const btnSaveMethod = document.getElementById('btnSaveMethod'); if(btnSaveMethod) btnSaveMethod.addEventListener('click', saveMethod);
+  const methodModalClose = document.getElementById('methodModalClose'); if(methodModalClose) methodModalClose.addEventListener('click', closeMethodModal);
+  const methodModal = document.getElementById('methodModal'); if(methodModal) methodModal.addEventListener('click', e=>{ if(e.target.id==='methodModal') closeMethodModal(); });
+  const qrisFile = document.getElementById('qrisFile'); if(qrisFile) qrisFile.addEventListener('change', handleQrisFile);
+  const btnHapusQris = document.getElementById('btnHapusQris');
+  if(btnHapusQris) btnHapusQris.addEventListener('click', ()=>{ pendingQrisData = ""; const qp = document.getElementById('qrisPreview'); if(qp) qp.innerHTML = `<span>Belum ada QRIS</span>`; if(qrisFile) qrisFile.value = ''; });
+  const btnSavePayment = document.getElementById('btnSavePayment'); if(btnSavePayment) btnSavePayment.addEventListener('click', savePaymentSetting);
+
+  await loadAllData();
+  renderHomeGames();
+  renderTopupGames();
+  renderPricelist();
+  checkAdminSession();
+}
+
+if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+</script>
+</body>
+</html>
