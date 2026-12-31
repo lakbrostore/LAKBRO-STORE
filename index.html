@@ -534,6 +534,8 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbz-qg6idFSn6SYHfS0Crtg9_z9QCiYYGR57hekd52wI4JGJcw3Z7mE39DIjavVIPlw5bw/exec";
 const WA_NUMBER = "6285782384104";
@@ -762,7 +764,6 @@ function renderProdukPage(game){
     const proof = c.querySelector('#buyerProof'); if(proof) proof.value='';
     c.querySelectorAll('.pay-choice label').forEach(l=>l.classList.remove('checked'));
     c.querySelectorAll('.pay-detail').forEach(d=>d.classList.remove('show'));
-    const qimg = document.getElementById('qrisImg'); if(qimg) qimg.src = '';
     updateSummary();
   });
   c.querySelectorAll('.pm-copy').forEach(btn=>{
@@ -821,7 +822,7 @@ function renderPaymentBox(){
           <span class="pm-name">QRIS</span>
           <span class="pm-owner">Scan QRIS di bawah untuk membayar</span>
         </div>
-        <div class="payment-qris"><img id="qrisImg" src="" alt="QRIS"></div>
+        <div class="payment-qris"><div id="qrisBox" style="display:inline-block;background:#fff;padding:12px;border-radius:12px"></div></div>
       </div>
     </div>`;
   }
@@ -866,9 +867,15 @@ function bindPayChoice(){
       if(detail) detail.classList.add('show');
 
       if(val === 'qris'){
-        const img = document.getElementById('qrisImg');
-        if(img && PAYMENT.qris){
-          img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=' + encodeURIComponent(PAYMENT.qris);
+        const box = document.getElementById('qrisBox');
+        if(box && PAYMENT.qris){
+          box.innerHTML = '';
+          try{
+            new QRCode(box, {text: PAYMENT.qris.trim(), width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M});
+          }catch(err){
+            console.error('QRIS error:', err);
+            toast('Gagal membuat QR. Cek string QRIS di admin.');
+          }
         }
       }
       updateSummary();
