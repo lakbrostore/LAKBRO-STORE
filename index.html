@@ -12,7 +12,6 @@
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="logo.png">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--blue:#2f8bff;--blue2:#0a5cff;--silver:#c9d3e0;--silver2:#8f9bb3;--bg:#070b16;--bg2:#0c1326;--card:#101a33;--line:#1e2b4d;--white:#f4f8ff;--muted:#93a1bd;--ok:#22c55e;--warn:#f59e0b;--danger:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -116,7 +115,7 @@ section.block{padding:60px 0}
 .payment-method .pm-copy{background:rgba(47,139,255,.15);border:1px solid rgba(47,139,255,.4);color:var(--white);border-radius:9px;padding:7px 12px;font-size:.78rem;font-weight:700;transition:.2s}
 .payment-method .pm-copy:hover{background:rgba(47,139,255,.3)}
 .payment-qris{text-align:center;margin-top:12px}
-.payment-qris #qrcode{display:inline-block;padding:12px;background:#fff;border-radius:12px}
+.payment-qris img{max-width:220px;width:100%;height:auto;display:block;margin:0 auto;border-radius:12px;background:#fff;padding:8px}
 .payment-qris p{font-size:.78rem;color:var(--muted);margin-top:8px}
 .payment-note{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.82rem;color:#fcd34d}
 .payment-note b{color:#fbbf24}
@@ -551,7 +550,6 @@ let selectedNominal = null;
 let pendingLogoData = "";
 let pendingProofData = "";
 let selectedMethod = null;
-let qrcodeInstance = null;
 
 const GANTI = {'<':'‹','>':'›','"':'”',"'":'’','`':'’'};
 function bersih(v){
@@ -764,7 +762,7 @@ function renderProdukPage(game){
     const proof = c.querySelector('#buyerProof'); if(proof) proof.value='';
     c.querySelectorAll('.pay-choice label').forEach(l=>l.classList.remove('checked'));
     c.querySelectorAll('.pay-detail').forEach(d=>d.classList.remove('show'));
-    if(qrcodeInstance){ try{ qrcodeInstance.clear(); }catch(e){} qrcodeInstance = null; }
+    const qimg = document.getElementById('qrisImg'); if(qimg) qimg.src = '';
     updateSummary();
   });
   c.querySelectorAll('.pm-copy').forEach(btn=>{
@@ -823,7 +821,7 @@ function renderPaymentBox(){
           <span class="pm-name">QRIS</span>
           <span class="pm-owner">Scan QRIS di bawah untuk membayar</span>
         </div>
-        <div class="payment-qris"><div id="qrcode"></div></div>
+        <div class="payment-qris"><img id="qrisImg" src="" alt="QRIS"></div>
       </div>
     </div>`;
   }
@@ -866,19 +864,11 @@ function bindPayChoice(){
       document.querySelectorAll('.pay-detail').forEach(d=>d.classList.remove('show'));
       const detail = document.getElementById('payDetail_' + val);
       if(detail) detail.classList.add('show');
+
       if(val === 'qris'){
-        if(!qrcodeInstance){
-          const el = document.getElementById('qrcode');
-          if(el && PAYMENT.qris){
-            qrcodeInstance = new QRCode(el, {
-              text: PAYMENT.qris,
-              width: 220,
-              height: 220,
-              colorDark: "#000000",
-              colorLight: "#ffffff",
-              correctLevel: QRCode.CorrectLevel.M
-            });
-          }
+        const img = document.getElementById('qrisImg');
+        if(img && PAYMENT.qris){
+          img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=' + encodeURIComponent(PAYMENT.qris);
         }
       }
       updateSummary();
