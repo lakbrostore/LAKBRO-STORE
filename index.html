@@ -112,6 +112,7 @@ section.block{padding:60px 0}
 .payment-method .pm-name{font-weight:800;font-size:.92rem;color:var(--white)}
 .payment-method .pm-number{font-family:'Courier New',monospace;font-size:1rem;font-weight:800;color:var(--blue);letter-spacing:1px}
 .payment-method .pm-owner{font-size:.78rem;color:var(--muted)}
+.payment-method .pm-fee{font-size:.78rem;color:var(--blue);font-weight:700}
 .payment-method .pm-copy{background:rgba(47,139,255,.15);border:1px solid rgba(47,139,255,.4);color:var(--white);border-radius:9px;padding:7px 12px;font-size:.78rem;font-weight:700;transition:.2s}
 .payment-method .pm-copy:hover{background:rgba(47,139,255,.3)}
 .payment-qris{text-align:center;margin-top:12px}
@@ -122,8 +123,8 @@ section.block{padding:60px 0}
 .pay-choice{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .pay-choice label{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;font-size:.86rem;font-weight:700;transition:.2s;user-select:none;touch-action:manipulation}
 .pay-choice label:hover{border-color:rgba(47,139,255,.5)}
-.pay-choice input{display:none}
 .pay-choice label.checked{border-color:var(--blue);background:rgba(47,139,255,.12);box-shadow:0 0 18px rgba(47,139,255,.35);color:#fff}
+.pay-choice label .fee-tag{font-size:.72rem;color:var(--blue);font-weight:700}
 .pay-detail{display:none}
 .pay-detail.show{display:block}
 .price-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:26px}
@@ -401,7 +402,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
         <div class="admin-panel" id="panel-pembayaran">
           <div class="info-card" style="margin-bottom:16px">
             <h3>Instruksi Pembayaran</h3>
-            <p style="font-size:.82rem;color:var(--muted)">Atur metode pembayaran (DANA, BCA, dll), catatan, dan string QRIS. QRIS akan digenerate otomatis di halaman produk.</p>
+            <p style="font-size:.82rem;color:var(--muted)">Atur metode pembayaran (DANA, BCA, dll), catatan, dan string QRIS. <b>Setiap metode pembayaran memiliki biaya admin sendiri.</b> QRIS akan digenerate otomatis di halaman produk.</p>
           </div>
           <div class="field"><label>Catatan Pembayaran (opsional)</label>
             <textarea id="payNote" rows="2" placeholder="Contoh: Transfer tepat sesuai total, lalu upload bukti transfer."></textarea>
@@ -528,6 +529,11 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
     <div class="field"><label>Nama Metode</label><input id="mName" placeholder="Contoh: DANA / BCA / GoPay"></div>
     <div class="field"><label>Nomor Tujuan</label><input id="mNumber" placeholder="Contoh: 085782384104"></div>
     <div class="field"><label>Nama Pemilik</label><input id="mOwner" placeholder="Contoh: LAKBRO Store"></div>
+    <div class="field">
+      <label>Biaya Admin (Rp)</label>
+      <input id="mFee" type="number" min="0" placeholder="Contoh: 1000">
+      <small>Isi 0 jika tanpa biaya admin untuk metode ini.</small>
+    </div>
     <button class="btn btn-primary" style="width:100%" id="btnSaveMethod">Simpan</button>
   </div>
 </div>
@@ -596,6 +602,17 @@ async function loadAllData(){
     PRODUCTS = res.products || [];
     GAMES = res.games || {};
     PAYMENT = res.payment || {note:"", qris:"", methods:[]};
+    // Pastikan setiap metode punya field fee
+    if(PAYMENT.methods){
+      PAYMENT.methods = PAYMENT.methods.map(m => ({
+        name: m.name || '',
+        number: m.number || '',
+        owner: m.owner || '',
+        fee: Math.max(0, Math.round(Number(m.fee) || 0))
+      }));
+    } else {
+      PAYMENT.methods = [];
+    }
   }catch(err){
     console.error('Load error:', err);
     toast('Gagal memuat data. Cek koneksi / API URL.');
@@ -702,6 +719,7 @@ function renderProdukPage(game){
       ${needsServer ? `<div class="summary-row"><span>${m.serverLabel}</span><span id="sumServer">—</span></div>` : ``}
       <div class="summary-row"><span>WhatsApp Pembeli</span><span id="sumPhone">—</span></div>
       <div class="summary-row"><span>Metode Pembayaran</span><span id="sumMethod">—</span></div>
+      <div class="summary-row"><span>Biaya Admin</span><span id="sumAdminFee">Rp 0</span></div>
       <div class="summary-total"><span>Total</span><b id="sumTotal">—</b></div>
     </div>
     ${renderPaymentBox()}
@@ -780,6 +798,20 @@ function renderProdukPage(game){
   });
 }
 
+// ✅ Biaya admin berdasarkan metode yang dipilih
+function biayaAdmin(metode){
+  if(!metode) return 0;
+  if(metode === 'qris'){
+    return Math.max(0, Math.round(Number(PAYMENT && PAYMENT.qrisFee) || 0));
+  }
+  if(metode.indexOf('method_') === 0){
+    const idx = Number(metode.split('_')[1]);
+    const m = (PAYMENT.methods || [])[idx];
+    if(m) return Math.max(0, Math.round(Number(m.fee) || 0));
+  }
+  return 0;
+}
+
 function renderPaymentBox(){
   const pay = PAYMENT || {methods:[], qris:"", note:""};
   const methods = pay.methods || [];
@@ -792,9 +824,10 @@ function renderPaymentBox(){
     choiceHTML = `<h4 style="font-size:.9rem;color:var(--blue);margin-bottom:10px;letter-spacing:.5px">Pilih Metode Pembayaran</h4>
     <div class="pay-choice" id="payChoice">`;
     methods.forEach((m, i)=>{
+      const fee = Math.max(0, Math.round(Number(m.fee) || 0));
       choiceHTML += `<label data-method-index="${i}">
         <input type="radio" name="payMethod" value="method_${i}">
-        ${m.name||'Metode'}
+        ${m.name||'Metode'}${fee > 0 ? `<span class="fee-tag">+Rp ${fee.toLocaleString('id-ID')}</span>` : ''}
       </label>`;
     });
     choiceHTML += `</div>`;
@@ -802,12 +835,14 @@ function renderPaymentBox(){
 
   let methodDetails = '';
   methods.forEach((m, i)=>{
+    const fee = Math.max(0, Math.round(Number(m.fee) || 0));
     methodDetails += `<div class="pay-detail" id="payDetail_method_${i}">
       <div class="payment-method">
         <div class="pm-info">
           <span class="pm-name">${m.name||'-'}</span>
           <span class="pm-number">${m.number||'-'}</span>
           <span class="pm-owner">a.n. ${m.owner||'-'}</span>
+          <span class="pm-fee">Biaya Admin: Rp ${fee.toLocaleString('id-ID')}</span>
         </div>
         <button class="pm-copy" data-copy="${(m.number||'').replace(/"/g,'&quot;')}">📋 Salin</button>
       </div>
@@ -893,6 +928,7 @@ function updateSummary(){
   const sumServer = document.getElementById('sumServer');
   if(sumServer) set('sumServer', val('serverId'));
   set('sumPhone', val('buyerPhone'));
+
   let methodLabel = '—';
   if(selectedMethod === 'qris') methodLabel = 'QRIS';
   else if(selectedMethod && selectedMethod.indexOf('method_') === 0){
@@ -901,7 +937,11 @@ function updateSummary(){
     if(m) methodLabel = m.name || 'Metode';
   }
   set('sumMethod', methodLabel);
-  set('sumTotal', p ? 'Rp ' + p.harga.toLocaleString('id-ID') : '—');
+
+  const fee = selectedMethod ? biayaAdmin(selectedMethod) : 0;
+  const feeRow = document.getElementById('sumAdminFee');
+  if(feeRow) feeRow.textContent = 'Rp ' + fee.toLocaleString('id-ID');
+  set('sumTotal', p ? 'Rp ' + (p.harga + fee).toLocaleString('id-ID') : '—');
 }
 
 async function checkout(){
@@ -915,13 +955,15 @@ async function checkout(){
   if(!gid){ toast('Isi ' + (m.idLabel || 'ID Game') + '!'); return; }
   if(needsServer && !sid){ toast('Isi ' + (m.serverLabel || 'Server ID') + '!'); return; }
   if(!phone){ toast('Isi nomor WhatsApp pembeli!'); return; }
+  if(!selectedMethod){ toast('Pilih metode pembayaran terlebih dahulu!'); return; }
 
+  const fee = biayaAdmin(selectedMethod);
   const order = {
     id: Date.now(),
     waktu: new Date().toLocaleString('id-ID'),
     game: currentGame,
     nominal: p.nominal,
-    harga: p.harga,
+    harga: p.harga + fee,
     gameId: gid,
     serverId: sid,
     phone: phone,
@@ -959,6 +1001,8 @@ async function checkout(){
     `🎮 Game: ${currentGame}%0A` +
     `💎 Nominal: ${p.nominal}%0A` +
     `💰 Harga: Rp ${p.harga.toLocaleString('id-ID')}%0A` +
+    `🧾 Biaya Admin: Rp ${fee.toLocaleString('id-ID')}%0A` +
+    `💵 Total Bayar: Rp ${order.harga.toLocaleString('id-ID')}%0A` +
     `🆔 ${m.idLabel}: ${gid}%0A` +
     serverLine +
     `📱 WhatsApp Pembeli: ${phone}%0A` +
@@ -1274,16 +1318,27 @@ function renderAdminPayment(){
   const qrisEl = document.getElementById('payQris'); if(qrisEl) qrisEl.value = PAYMENT.qris || '';
   const wrap = document.getElementById('paymentMethodsAdmin'); if(!wrap) return;
   const methods = PAYMENT.methods || [];
-  if(!methods.length){ wrap.innerHTML = '<p style="color:var(--muted);font-size:.85rem">Belum ada metode pembayaran. Klik "+ Tambah Metode".</p>'; return; }
-  wrap.innerHTML = methods.map((m,i)=>`
+  if(!methods.length){
+    wrap.innerHTML = '<p style="color:var(--muted);font-size:.85rem">Belum ada metode pembayaran. Klik "+ Tambah Metode".</p>';
+    return;
+  }
+  wrap.innerHTML = methods.map((m,i)=>{
+    const fee = Math.max(0, Math.round(Number(m.fee) || 0));
+    return `
     <div class="payment-method" style="margin-bottom:10px">
-      <div class="pm-info"><span class="pm-name">${m.name||'-'}</span><span class="pm-number">${m.number||'-'}</span><span class="pm-owner">a.n. ${m.owner||'-'}</span></div>
+      <div class="pm-info">
+        <span class="pm-name">${m.name||'-'}</span>
+        <span class="pm-number">${m.number||'-'}</span>
+        <span class="pm-owner">a.n. ${m.owner||'-'}</span>
+        <span class="pm-fee">Biaya Admin: Rp ${fee.toLocaleString('id-ID')}</span>
+      </div>
       <div class="actions" style="display:flex;gap:6px">
         <button class="btn btn-ghost btn-sm" data-editmethod="${i}">Edit</button>
         <button class="btn btn-danger btn-sm" data-delmethod="${i}">Hapus</button>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
   wrap.querySelectorAll('[data-editmethod]').forEach(b=>b.addEventListener('click',()=>openMethodModal(Number(b.dataset.editmethod))));
   wrap.querySelectorAll('[data-delmethod]').forEach(b=>b.addEventListener('click',()=>hapusMethod(Number(b.dataset.delmethod))));
 }
@@ -1296,12 +1351,14 @@ function openMethodModal(index){
     document.getElementById('mName').value = m.name||'';
     document.getElementById('mNumber').value = m.number||'';
     document.getElementById('mOwner').value = m.owner||'';
+    document.getElementById('mFee').value = m.fee||0;
   } else {
     document.getElementById('methodModalTitle').textContent = 'Tambah Metode';
     document.getElementById('editMethodIndex').value = '';
     document.getElementById('mName').value = '';
     document.getElementById('mNumber').value = '';
     document.getElementById('mOwner').value = '';
+    document.getElementById('mFee').value = '';
   }
   modal.classList.add('show');
 }
@@ -1311,14 +1368,15 @@ async function saveMethod(){
   const name = document.getElementById('mName').value.trim();
   const number = document.getElementById('mNumber').value.trim();
   const owner = document.getElementById('mOwner').value.trim();
+  const fee = Math.max(0, Math.round(Number(document.getElementById('mFee').value) || 0));
   if(!name){ toast('Nama metode wajib diisi!'); return; }
   if(!number){ toast('Nomor tujuan wajib diisi!'); return; }
   if(!owner){ toast('Nama pemilik wajib diisi!'); return; }
   const pay = JSON.parse(JSON.stringify(PAYMENT));
   if(idx !== '' && pay.methods[Number(idx)]){
-    pay.methods[Number(idx)] = {name, number, owner};
+    pay.methods[Number(idx)] = {name, number, owner, fee};
   } else {
-    pay.methods.push({name, number, owner});
+    pay.methods.push({name, number, owner, fee});
   }
   try{
     const res = await apiPost('savePayment', {payment: pay});
