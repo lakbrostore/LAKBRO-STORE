@@ -12,6 +12,7 @@
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="logo.png">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
 :root{--blue:#2f8bff;--blue2:#0a5cff;--silver:#c9d3e0;--silver2:#8f9bb3;--bg:#070b16;--bg2:#0c1326;--card:#101a33;--line:#1e2b4d;--white:#f4f8ff;--muted:#93a1bd;--ok:#22c55e;--warn:#f59e0b;--danger:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -115,10 +116,17 @@ section.block{padding:60px 0}
 .payment-method .pm-copy{background:rgba(47,139,255,.15);border:1px solid rgba(47,139,255,.4);color:var(--white);border-radius:9px;padding:7px 12px;font-size:.78rem;font-weight:700;transition:.2s}
 .payment-method .pm-copy:hover{background:rgba(47,139,255,.3)}
 .payment-qris{text-align:center;margin-top:12px}
-.payment-qris img{max-width:220px;margin:0 auto;border-radius:12px;background:#fff;padding:8px}
+.payment-qris #qrcode{display:inline-block;padding:12px;background:#fff;border-radius:12px}
 .payment-qris p{font-size:.78rem;color:var(--muted);margin-top:8px}
 .payment-note{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.82rem;color:#fcd34d}
 .payment-note b{color:#fbbf24}
+.pay-choice{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pay-choice label{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;font-size:.86rem;font-weight:700;transition:.2s;user-select:none;touch-action:manipulation}
+.pay-choice label:hover{border-color:rgba(47,139,255,.5)}
+.pay-choice input{display:none}
+.pay-choice label.checked{border-color:var(--blue);background:rgba(47,139,255,.12);box-shadow:0 0 18px rgba(47,139,255,.35);color:#fff}
+.pay-detail{display:none}
+.pay-detail.show{display:block}
 .price-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:26px}
 .price-table th,.price-table td{padding:13px 16px;text-align:left;font-size:.9rem;border-bottom:1px solid var(--line)}
 .price-table th{background:rgba(47,139,255,.12);color:var(--blue);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
@@ -303,7 +311,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
         <div class="step"><div class="num">1</div><h4>Pilih Game</h4><p>Pilih game yang ingin kamu top up.</p></div>
         <div class="step"><div class="num">2</div><h4>Pilih Nominal</h4><p>Pilih nominal top up yang diinginkan.</p></div>
         <div class="step"><div class="num">3</div><h4>Isi Data</h4><p>Masukkan ID game, Server ID (jika ada), dan nomor WhatsApp pembeli.</p></div>
-        <div class="step"><div class="num">4</div><h4>Pesan & Bayar</h4><p>Kirim pesan otomatis ke WhatsApp LAKBRO, lalu transfer sesuai instruksi pembayaran.</p></div>
+        <div class="step"><div class="num">4</div><h4>Pesan & Bayar</h4><p>Pilih metode pembayaran, kirim pesan otomatis ke WhatsApp, lalu upload bukti transfer.</p></div>
         <div class="step"><div class="num">5</div><h4>Tunggu Diproses</h4><p>Pesanan diproses setelah pembayaran dikonfirmasi.</p></div>
       </div>
       <div class="info-card" style="margin-top:26px">
@@ -311,7 +319,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
         <ul>
           <li>Pastikan data yang diisi sudah benar sebelum mengirim pesan.</li>
           <li>Pembayaran dilakukan melalui instruksi pembayaran yang tertera di halaman produk.</li>
-          <li>Kirim bukti transfer ke WhatsApp LAKBRO agar pesanan segera diproses.</li>
+          <li>Upload bukti transfer di form pemesanan agar pesanan segera diproses.</li>
           <li>Simpan bukti pesanan dan pembayaran sampai proses selesai.</li>
         </ul>
       </div>
@@ -394,27 +402,20 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
         <div class="admin-panel" id="panel-pembayaran">
           <div class="info-card" style="margin-bottom:16px">
             <h3>Instruksi Pembayaran</h3>
-            <p style="font-size:.82rem;color:var(--muted)">Atur metode pembayaran, nomor rekening, dan catatan. Data ini akan tampil di halaman produk dan pesan WhatsApp.</p>
+            <p style="font-size:.82rem;color:var(--muted)">Atur metode pembayaran (DANA, BCA, dll), catatan, dan string QRIS. QRIS akan digenerate otomatis di halaman produk.</p>
           </div>
           <div class="field"><label>Catatan Pembayaran (opsional)</label>
-            <textarea id="payNote" rows="2" placeholder="Contoh: Transfer tepat sesuai total, lalu kirim bukti ke WhatsApp."></textarea>
+            <textarea id="payNote" rows="2" placeholder="Contoh: Transfer tepat sesuai total, lalu upload bukti transfer."></textarea>
+          </div>
+          <div class="field"><label>String QRIS</label>
+            <textarea id="payQris" rows="3" placeholder="Tempel string QRIS panjang di sini (hasil scan QRIS)"></textarea>
+            <small style="color:var(--muted);font-size:.72rem">String ini dipakai untuk meng-generate QR code di halaman produk. Bukan gambar.</small>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;flex-wrap:wrap;gap:10px">
             <h3 style="color:var(--blue);font-size:1rem">Daftar Metode Pembayaran</h3>
             <button class="btn btn-primary btn-sm" id="btnAddMethod">+ Tambah Metode</button>
           </div>
           <div id="paymentMethodsAdmin"><div class="loading">Memuat metode</div></div>
-          <div style="margin-top:18px">
-            <h3 style="color:var(--blue);font-size:1rem;margin-bottom:8px">QRIS (opsional)</h3>
-            <div class="upload-row">
-              <div class="logo-preview" id="qrisPreview"><span>Belum ada QRIS</span></div>
-              <div style="display:flex;flex-direction:column;gap:6px">
-                <input type="file" id="qrisFile" accept="image/*" style="font-size:.8rem;color:var(--silver)">
-                <button type="button" class="btn btn-ghost btn-sm" id="btnHapusQris">Hapus QRIS</button>
-              </div>
-            </div>
-            <small style="color:var(--muted);font-size:.72rem">Upload gambar QRIS (PNG/JPG). Otomatis dikompres agar muat di Google Sheets.</small>
-          </div>
           <div style="margin-top:18px">
             <button class="btn btn-primary" id="btnSavePayment" style="width:100%">💾 Simpan Pengaturan Pembayaran</button>
           </div>
@@ -429,8 +430,8 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
           </div>
           <div class="table-scroll">
             <table class="admin-table">
-              <thead><tr><th>Waktu</th><th>Game</th><th>Nominal</th><th>ID Game</th><th>Server ID</th><th>WhatsApp</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
-              <tbody id="adminPesananBody"><tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Memuat data...</td></tr></tbody>
+              <thead><tr><th>Waktu</th><th>Game</th><th>Nominal</th><th>ID Game</th><th>Server ID</th><th>WhatsApp</th><th>Total</th><th>Status</th><th>Bukti</th><th>Aksi</th></tr></thead>
+              <tbody id="adminPesananBody"><tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">Memuat data...</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -494,9 +495,9 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
     <div class="field"><label>Label ID Utama</label><input id="gIdLabel" placeholder="Contoh: User ID Mobile Legends"></div>
     <div class="field"><label>Placeholder ID Utama</label><input id="gIdPh" placeholder="Contoh: 67178"></div>
     <div class="field">
-      <label>Label Server ID (opsional, khusus game yang butuh Server ID)</label>
+      <label>Label Server ID (opsional)</label>
       <input id="gServerLabel" placeholder="Contoh: Server ID (misal 1234)">
-      <small>Kosongkan jika game tidak butuh Server ID (misal Free Fire, Roblox).</small>
+      <small>Kosongkan jika game tidak butuh Server ID.</small>
     </div>
     <div class="field">
       <label>Placeholder Server ID</label>
@@ -511,7 +512,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
           <button type="button" class="btn btn-ghost btn-sm" id="btnHapusLogo">Hapus Logo</button>
         </div>
       </div>
-      <small>Format gambar (PNG/JPG/WebP). Otomatis dikompres ke 160px agar muat di Google Sheets.</small>
+      <small>Otomatis dikompres ke 160px agar muat di Google Sheets.</small>
     </div>
     <div class="field"><label>Ketentuan (satu per baris)</label>
       <textarea id="gKetentuan" rows="4" placeholder="Masukkan UID dengan benar.&#10;Proses maksimal 1x24 jam.&#10;Tidak menerima refund jika UID salah."></textarea>
@@ -548,9 +549,10 @@ let ORDERS = [];
 let currentGame = "";
 let selectedNominal = null;
 let pendingLogoData = "";
-let pendingQrisData = "";
+let pendingProofData = "";
+let selectedMethod = null;
+let qrcodeInstance = null;
 
-/* Buang karakter yang bisa menyusupkan HTML/skrip */
 const GANTI = {'<':'‹','>':'›','"':'”',"'":'’','`':'’'};
 function bersih(v){
   if(typeof v === 'string') return v.replace(/[<>"'`]/g, c=>GANTI[c]);
@@ -587,7 +589,6 @@ async function loadOrders(){
     renderAdminPesanan();
   }catch(err){ toast('Gagal memuat pesanan: ' + err.message); }
 }
-
 async function loadAllData(){
   try{
     const res = await apiGet('getAll');
@@ -665,6 +666,8 @@ function renderTopupGames(){
 function renderProdukPage(game){
   currentGame = game;
   selectedNominal = null;
+  pendingProofData = "";
+  selectedMethod = null;
   const ps = PRODUCTS.filter(p=>p.game===game && p.aktif);
   const m = GAMES[game] || {desc:"", idLabel:"ID Game", idPh:"", ketentuan:[]};
   const needsServer = !!(m.serverLabel && m.serverLabel.trim() !== "");
@@ -682,6 +685,11 @@ function renderProdukPage(game){
         <div class="field"><label>${m.idLabel||"ID Game"}</label><input id="gameId" placeholder="${m.idPh||""}"></div>
         ${needsServer ? `<div class="field"><label>${m.serverLabel}</label><input id="serverId" placeholder="${m.serverPh||""}"></div>` : ``}
         <div class="field"><label>Nomor WhatsApp Pembeli</label><input id="buyerPhone" placeholder="Contoh: 08123456789"></div>
+        <div class="field">
+          <label>Bukti Transfer (opsional)</label>
+          <input type="file" id="buyerProof" accept="image/*" style="font-size:.8rem;color:var(--silver)">
+          <small>Format gambar (PNG/JPG). Akan dikompres otomatis.</small>
+        </div>
       </div>
       <div class="ketentuan"><h4>📌 Ketentuan ${game}</h4><ul>${(m.ketentuan||[]).map(k=>`<li>${k}</li>`).join('')}</ul></div>
     </div>
@@ -693,6 +701,7 @@ function renderProdukPage(game){
       <div class="summary-row"><span>${m.idLabel||"ID Game"}</span><span id="sumId">—</span></div>
       ${needsServer ? `<div class="summary-row"><span>${m.serverLabel}</span><span id="sumServer">—</span></div>` : ``}
       <div class="summary-row"><span>WhatsApp Pembeli</span><span id="sumPhone">—</span></div>
+      <div class="summary-row"><span>Metode Pembayaran</span><span id="sumMethod">—</span></div>
       <div class="summary-total"><span>Total</span><b id="sumTotal">—</b></div>
     </div>
     ${renderPaymentBox()}
@@ -700,7 +709,7 @@ function renderProdukPage(game){
       <button class="btn btn-primary" id="btnCheckout">📱 Pesan Sekarang via WhatsApp</button>
       <button class="btn btn-ghost" id="btnReset">Reset</button>
     </div>
-    <p style="color:var(--muted);font-size:.78rem;margin-top:12px">*Tombol checkout membuka WhatsApp LAKBRO dengan pesan otomatis berisi detail pesanan + instruksi pembayaran.</p>
+    <p style="color:var(--muted);font-size:.78rem;margin-top:12px">*Tombol checkout membuka WhatsApp LAKBRO dengan pesan otomatis berisi detail pesanan + metode pembayaran.</p>
   `;
   c.querySelector('#backTopup').addEventListener('click', ()=>go('topup'));
   c.querySelectorAll('.nominal').forEach(n=>{
@@ -715,11 +724,47 @@ function renderProdukPage(game){
     const el = c.querySelector('#'+id);
     if(el) el.addEventListener('input', updateSummary);
   });
+  const proofInput = c.querySelector('#buyerProof');
+  if(proofInput){
+    proofInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0]; if(!file) return;
+      if(!file.type.startsWith('image/')){ toast('File harus berupa gambar!'); return; }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSize = 800;
+          let w = img.width, h = img.height;
+          if(w > h){ if(w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; } }
+          else { if(h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; } }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          pendingProofData = canvas.toDataURL('image/jpeg', 0.75);
+          toast('Bukti pembayaran siap dikirim.');
+        };
+        img.onerror = ()=>toast('Gagal memproses gambar.');
+        img.src = ev.target.result;
+      };
+      reader.onerror = ()=>toast('Gagal baca gambar.');
+      reader.readAsDataURL(file);
+    });
+  }
+
+  bindPayChoice();
+
   c.querySelector('#btnCheckout').addEventListener('click', checkout);
   c.querySelector('#btnReset').addEventListener('click', ()=>{
     selectedNominal = null;
+    pendingProofData = "";
+    selectedMethod = null;
     c.querySelectorAll('.nominal').forEach(x=>x.classList.remove('selected'));
     ['gameId','buyerPhone','serverId'].forEach(id=>{ const el = c.querySelector('#'+id); if(el) el.value=''; });
+    const proof = c.querySelector('#buyerProof'); if(proof) proof.value='';
+    c.querySelectorAll('.pay-choice label').forEach(l=>l.classList.remove('checked'));
+    c.querySelectorAll('.pay-detail').forEach(d=>d.classList.remove('show'));
+    if(qrcodeInstance){ try{ qrcodeInstance.clear(); }catch(e){} qrcodeInstance = null; }
     updateSummary();
   });
   c.querySelectorAll('.pm-copy').forEach(btn=>{
@@ -742,19 +787,103 @@ function renderPaymentBox(){
   if(!methods.length && !pay.qris && !pay.note){
     return `<div class="payment-box"><h3>💳 Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
   }
-  const methodsHTML = methods.map(m=>`
-    <div class="payment-method">
-      <div class="pm-info">
-        <span class="pm-name">${m.name||'-'}</span>
-        <span class="pm-number">${m.number||'-'}</span>
-        <span class="pm-owner">a.n. ${m.owner||'-'}</span>
+
+  let choiceHTML = '';
+  if(methods.length > 0){
+    choiceHTML = `<h4 style="font-size:.9rem;color:var(--blue);margin-bottom:10px;letter-spacing:.5px">Pilih Metode Pembayaran</h4>
+    <div class="pay-choice" id="payChoice">`;
+    methods.forEach((m, i)=>{
+      choiceHTML += `<label data-method-index="${i}">
+        <input type="radio" name="payMethod" value="method_${i}">
+        ${m.name||'Metode'}
+      </label>`;
+    });
+    choiceHTML += `</div>`;
+  }
+
+  let methodDetails = '';
+  methods.forEach((m, i)=>{
+    methodDetails += `<div class="pay-detail" id="payDetail_method_${i}">
+      <div class="payment-method">
+        <div class="pm-info">
+          <span class="pm-name">${m.name||'-'}</span>
+          <span class="pm-number">${m.number||'-'}</span>
+          <span class="pm-owner">a.n. ${m.owner||'-'}</span>
+        </div>
+        <button class="pm-copy" data-copy="${(m.number||'').replace(/"/g,'&quot;')}">📋 Salin</button>
       </div>
-      <button class="pm-copy" data-copy="${(m.number||'').replace(/"/g,'&quot;')}">📋 Salin</button>
-    </div>
-  `).join('');
-  const qrisHTML = pay.qris ? `<div class="payment-qris"><img src="${pay.qris}" alt="QRIS"><p>Scan QRIS di atas untuk membayar</p></div>` : '';
+    </div>`;
+  });
+
+  let qrisDetail = '';
+  if(pay.qris){
+    qrisDetail = `<div class="pay-detail" id="payDetail_qris">
+      <div class="payment-method" style="display:block;text-align:center">
+        <div class="pm-info" style="align-items:center;margin-bottom:8px">
+          <span class="pm-name">QRIS</span>
+          <span class="pm-owner">Scan QRIS di bawah untuk membayar</span>
+        </div>
+        <div class="payment-qris"><div id="qrcode"></div></div>
+      </div>
+    </div>`;
+  }
+
+  const qrisChoice = pay.qris ? `<label data-method-index="qris">
+    <input type="radio" name="payMethod" value="qris">
+    QRIS
+  </label>` : '';
+
+  let finalChoice = choiceHTML;
+  if(pay.qris){
+    if(finalChoice){
+      finalChoice = finalChoice.replace('</div>', qrisChoice + '</div>');
+    } else {
+      finalChoice = `<h4 style="font-size:.9rem;color:var(--blue);margin-bottom:10px;letter-spacing:.5px">Pilih Metode Pembayaran</h4>
+      <div class="pay-choice" id="payChoice">${qrisChoice}</div>`;
+    }
+  }
+
   const noteHTML = pay.note ? `<div class="payment-note"><b>Catatan:</b> ${pay.note}</div>` : '';
-  return `<div class="payment-box"><h3>💳 Instruksi Pembayaran</h3>${methodsHTML || '<p style="color:var(--muted);font-size:.85rem">Belum ada metode pembayaran.</p>'}${qrisHTML}${noteHTML}</div>`;
+
+  return `<div class="payment-box">
+    <h3>💳 Instruksi Pembayaran</h3>
+    ${finalChoice}
+    ${methodDetails}
+    ${qrisDetail}
+    ${noteHTML}
+  </div>`;
+}
+
+function bindPayChoice(){
+  const choice = document.getElementById('payChoice');
+  if(!choice) return;
+  choice.querySelectorAll('label').forEach(label => {
+    label.addEventListener('click', ()=>{
+      choice.querySelectorAll('label').forEach(l=>l.classList.remove('checked'));
+      label.classList.add('checked');
+      const val = label.querySelector('input').value;
+      selectedMethod = val;
+      document.querySelectorAll('.pay-detail').forEach(d=>d.classList.remove('show'));
+      const detail = document.getElementById('payDetail_' + val);
+      if(detail) detail.classList.add('show');
+      if(val === 'qris'){
+        if(!qrcodeInstance){
+          const el = document.getElementById('qrcode');
+          if(el && PAYMENT.qris){
+            qrcodeInstance = new QRCode(el, {
+              text: PAYMENT.qris,
+              width: 220,
+              height: 220,
+              colorDark: "#000000",
+              colorLight: "#ffffff",
+              correctLevel: QRCode.CorrectLevel.M
+            });
+          }
+        }
+      }
+      updateSummary();
+    });
+  });
 }
 
 function updateSummary(){
@@ -767,6 +896,14 @@ function updateSummary(){
   const sumServer = document.getElementById('sumServer');
   if(sumServer) set('sumServer', val('serverId'));
   set('sumPhone', val('buyerPhone'));
+  let methodLabel = '—';
+  if(selectedMethod === 'qris') methodLabel = 'QRIS';
+  else if(selectedMethod && selectedMethod.indexOf('method_') === 0){
+    const idx = Number(selectedMethod.split('_')[1]);
+    const m = (PAYMENT.methods || [])[idx];
+    if(m) methodLabel = m.name || 'Metode';
+  }
+  set('sumMethod', methodLabel);
   set('sumTotal', p ? 'Rp ' + p.harga.toLocaleString('id-ID') : '—');
 }
 
@@ -792,7 +929,8 @@ async function checkout(){
     serverId: sid,
     phone: phone,
     status: "Pending",
-    extra: ""
+    extra: "",
+    bukti: pendingProofData || ""
   };
 
   try{
@@ -805,12 +943,15 @@ async function checkout(){
   }
 
   const pay = PAYMENT || {};
+  let methodLabel = '';
   let payMsg = '';
-  if(pay.methods && pay.methods.length){
-    payMsg += `%0A*INSTRUKSI PEMBAYARAN:*%0A`;
-    pay.methods.forEach(mm=>{ payMsg += `• ${mm.name}: ${mm.number} (a.n. ${mm.owner})%0A`; });
+  if(selectedMethod === 'qris') methodLabel = 'QRIS';
+  else if(selectedMethod && selectedMethod.indexOf('method_') === 0){
+    const idx = Number(selectedMethod.split('_')[1]);
+    const mm = (pay.methods || [])[idx];
+    if(mm) methodLabel = mm.name || 'Metode';
   }
-  if(pay.qris) payMsg += `%0A💳 QRIS tersedia — minta ke admin atau cek di halaman produk.%0A`;
+  if(methodLabel) payMsg += `%0A💳 Metode Pembayaran: ${methodLabel}%0A`;
   if(pay.note) payMsg += `%0A📝 Catatan: ${pay.note}%0A`;
 
   const serverLine = needsServer ? `🖥️ ${m.serverLabel}: ${sid}%0A` : '';
@@ -1132,11 +1273,8 @@ async function hapusGame(name){
 }
 
 function renderAdminPayment(){
-  pendingQrisData = PAYMENT.qris || "";
   const noteEl = document.getElementById('payNote'); if(noteEl) noteEl.value = PAYMENT.note || '';
-  const qp = document.getElementById('qrisPreview');
-  if(qp) qp.innerHTML = PAYMENT.qris ? `<img src="${PAYMENT.qris}" alt="QRIS">` : `<span>Belum ada QRIS</span>`;
-  const fileEl = document.getElementById('qrisFile'); if(fileEl) fileEl.value = '';
+  const qrisEl = document.getElementById('payQris'); if(qrisEl) qrisEl.value = PAYMENT.qris || '';
   const wrap = document.getElementById('paymentMethodsAdmin'); if(!wrap) return;
   const methods = PAYMENT.methods || [];
   if(!methods.length){ wrap.innerHTML = '<p style="color:var(--muted);font-size:.85rem">Belum ada metode pembayaran. Klik "+ Tambah Metode".</p>'; return; }
@@ -1206,37 +1344,10 @@ async function hapusMethod(index){
     toast('Metode dihapus');
   }catch(err){ toast('Gagal: ' + err.message); }
 }
-
-function handleQrisFile(e){
-  const file = e.target.files && e.target.files[0]; if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('File harus berupa gambar!'); return; }
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = new Image();
-    img.onload = () => {
-      const maxSize = 300;
-      let w = img.width, h = img.height;
-      if(w > h){ if(w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; } }
-      else { if(h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; } }
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      const compressed = canvas.toDataURL('image/jpeg', 0.7);
-      pendingQrisData = compressed;
-      const qp = document.getElementById('qrisPreview');
-      if(qp) qp.innerHTML = `<img src="${pendingQrisData}" alt="QRIS">`;
-    };
-    img.onerror = ()=>toast('Gagal memproses gambar.');
-    img.src = ev.target.result;
-  };
-  reader.onerror = ()=>toast('Gagal baca gambar.');
-  reader.readAsDataURL(file);
-}
 async function savePaymentSetting(){
   const pay = JSON.parse(JSON.stringify(PAYMENT));
   pay.note = (document.getElementById('payNote')?.value || '').trim();
-  pay.qris = pendingQrisData || "";
+  pay.qris = (document.getElementById('payQris')?.value || '').trim();
   try{
     const res = await apiPost('savePayment', {payment: pay});
     if(!res.ok) throw new Error(res.error || 'Gagal');
@@ -1251,23 +1362,30 @@ function renderAdminPesanan(){
   if(filter) os = os.filter(o=>o.status === filter);
   os.sort((a,b)=>b.id - a.id);
   const body = document.getElementById('adminPesananBody'); if(!body) return;
-  if(!os.length){ body.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px">Belum ada pesanan</td></tr>'; return; }
+  if(!os.length){ body.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">Belum ada pesanan</td></tr>'; return; }
   const bc = {"Pending":"badge-pending","Diproses":"badge-proses","Selesai":"badge-selesai","Dibatalkan":"badge-batal"};
-  body.innerHTML = os.map(o=>`
+  body.innerHTML = os.map(o=>{
+    const buktiHTML = o.bukti
+      ? `<a href="${o.bukti}" target="_blank"><img src="${o.bukti}" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"></a>`
+      : (o.driveFileId
+          ? `<a href="https://drive.google.com/file/d/${o.driveFileId}/view" target="_blank" style="color:var(--blue);font-size:.75rem">Lihat di Drive</a>`
+          : '-');
+    return `
     <tr>
       <td>${o.waktu}</td><td>${o.game}</td><td>${o.nominal}</td><td>${o.gameId}</td>
       <td>${o.serverId || '-'}</td>
       <td>${o.phone||'-'}</td>
       <td>Rp ${o.harga.toLocaleString('id-ID')}</td>
       <td><span class="badge-status ${bc[o.status]||'badge-pending'}">${o.status}</span></td>
+      <td>${buktiHTML}</td>
       <td><div class="actions">
         <select data-status="${o.id}" style="background:#0a1124;border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:#fff;font-size:.75rem">
           ${["Pending","Diproses","Selesai","Dibatalkan"].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
         </select>
         <button class="btn btn-danger btn-sm" data-delorder="${o.id}">Hapus</button>
       </div></td>
-    </tr>
-  `).join('');
+    </tr>`;
+  }).join('');
   body.querySelectorAll('[data-status]').forEach(s=>s.addEventListener('change',()=>ubahStatus(Number(s.dataset.status), s.value)));
   body.querySelectorAll('[data-delorder]').forEach(b=>b.addEventListener('click',()=>hapusPesanan(Number(b.dataset.delorder))));
 }
@@ -1326,9 +1444,6 @@ async function init(){
   const btnSaveMethod = document.getElementById('btnSaveMethod'); if(btnSaveMethod) btnSaveMethod.addEventListener('click', saveMethod);
   const methodModalClose = document.getElementById('methodModalClose'); if(methodModalClose) methodModalClose.addEventListener('click', closeMethodModal);
   const methodModal = document.getElementById('methodModal'); if(methodModal) methodModal.addEventListener('click', e=>{ if(e.target.id==='methodModal') closeMethodModal(); });
-  const qrisFile = document.getElementById('qrisFile'); if(qrisFile) qrisFile.addEventListener('change', handleQrisFile);
-  const btnHapusQris = document.getElementById('btnHapusQris');
-  if(btnHapusQris) btnHapusQris.addEventListener('click', ()=>{ pendingQrisData = ""; const qp = document.getElementById('qrisPreview'); if(qp) qp.innerHTML = `<span>Belum ada QRIS</span>`; if(qrisFile) qrisFile.value = ''; });
   const btnSavePayment = document.getElementById('btnSavePayment'); if(btnSavePayment) btnSavePayment.addEventListener('click', savePaymentSetting);
 
   await loadAllData();
