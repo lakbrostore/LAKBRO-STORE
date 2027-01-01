@@ -736,16 +736,12 @@ function renderProdukPage(game){
         <div class="field"><label>${m.idLabel||"ID Game"}</label><input id="gameId" placeholder="${m.idPh||""}"></div>
         ${needsServer ? `<div class="field"><label>${m.serverLabel}</label><input id="serverId" placeholder="${m.serverPh||""}"></div>` : ``}
         <div class="field"><label>Nomor WhatsApp Pembeli</label><input id="buyerPhone" placeholder="Contoh: 08123456789"></div>
-        <div class="field">
-          <label>Bukti Transfer (opsional)</label>
-          <input type="file" id="buyerProof" accept="image/*" style="font-size:.8rem;color:var(--silver)">
-          <small>Format gambar (PNG/JPG). Akan dikompres otomatis.</small>
-        </div>
       </div>
       <div class="ketentuan"><h4>📌 Ketentuan ${game}</h4><ul>${(m.ketentuan||[]).map(k=>`<li>${k}</li>`).join('')}</ul></div>
     </div>
+    ${renderPaymentBox()}
     <div class="summary">
-      <h3>3. Ringkasan Pesanan</h3>
+      <h3>4. Ringkasan Pesanan</h3>
       <div class="summary-row"><span>Game</span><span>${game}</span></div>
       <div class="summary-row"><span>Nominal</span><span id="sumNominal">—</span></div>
       <div class="summary-row"><span>Harga</span><span id="sumHarga">—</span></div>
@@ -755,7 +751,6 @@ function renderProdukPage(game){
       <div class="summary-row"><span>Metode Pembayaran</span><span id="sumMethod">—</span></div>
       <div class="summary-total"><span>Total</span><b id="sumTotal">—</b></div>
     </div>
-    ${renderPaymentBox()}
     <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
       <button class="btn btn-primary" id="btnCheckout">📱 Pesan Sekarang via WhatsApp</button>
       <button class="btn btn-ghost" id="btnReset">Reset</button>
@@ -836,7 +831,7 @@ function renderPaymentBox(){
   const pay = PAYMENT || {methods:[], qris:"", note:""};
   const methods = pay.methods || [];
   if(!methods.length && !pay.qris && !pay.note){
-    return `<div class="payment-box"><h3>2. Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
+    return `<div class="payment-box"><h3>3. Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
   }
 
   let choiceHTML = '';
@@ -896,11 +891,20 @@ function renderPaymentBox(){
 
   const noteHTML = pay.note ? `<div class="payment-note"><b>Catatan:</b> ${pay.note}</div>` : '';
 
+  const proofHTML = `<div class="pay-detail" id="proofBox">
+    <div class="field">
+      <label>Upload Bukti Transfer (opsional)</label>
+      <input type="file" id="buyerProof" accept="image/*" style="font-size:.8rem;color:var(--silver)">
+      <small>Format gambar (PNG/JPG). Akan dikompres otomatis.</small>
+    </div>
+  </div>`;
+
   return `<div class="payment-box">
-    <h3>2. Instruksi Pembayaran</h3>
+    <h3>3. Instruksi Pembayaran</h3>
     ${finalChoice}
     ${methodDetails}
     ${qrisDetail}
+    ${(methods.length || pay.qris) ? proofHTML : ''}
     ${noteHTML}
   </div>`;
 }
@@ -917,6 +921,8 @@ function bindPayChoice(){
       document.querySelectorAll('.pay-detail').forEach(d=>d.classList.remove('show'));
       const detail = document.getElementById('payDetail_' + val);
       if(detail) detail.classList.add('show');
+      const proof = document.getElementById('proofBox');
+      if(proof) proof.classList.add('show');
 
       if(val === 'qris'){
         const box = document.getElementById('qrisBox');
