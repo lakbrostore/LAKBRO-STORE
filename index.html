@@ -836,7 +836,7 @@ function renderPaymentBox(){
   const pay = PAYMENT || {methods:[], qris:"", note:""};
   const methods = pay.methods || [];
   if(!methods.length && !pay.qris && !pay.note){
-    return `<div class="payment-box"><h3>💳 Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
+    return `<div class="payment-box"><h3>2. Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
   }
 
   let choiceHTML = '';
@@ -897,7 +897,7 @@ function renderPaymentBox(){
   const noteHTML = pay.note ? `<div class="payment-note"><b>Catatan:</b> ${pay.note}</div>` : '';
 
   return `<div class="payment-box">
-    <h3>💳 Instruksi Pembayaran</h3>
+    <h3>2. Instruksi Pembayaran</h3>
     ${finalChoice}
     ${methodDetails}
     ${qrisDetail}
