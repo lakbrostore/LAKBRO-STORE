@@ -9,7 +9,7 @@
 <meta name="author" content="LAKBRO GAME STORE">
 <meta property="og:title" content="LAKBRO GAME STORE – Play More, Worry Less.">
 <meta property="og:description" content="Top up Free Fire, Mobile Legends, Roblox. Cepat, aman, terpercaya.">
-<meta property="og:image" content="logo.png">
+<meta property="og:image" content="https://lakbrostore.github.io/LAKBRO-STORE/logo.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
@@ -289,8 +289,13 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
 }
 @media(max-width:640px){
   .burger{display:block}
+  .hero{padding:32px 0}
+  .hero-art{order:0}
+  .wolf{width:220px}
+  .wolf-glow{width:220px;height:220px}
   nav.menu{position:absolute;top:100%;left:0;right:0;background:rgba(7,11,22,.98);flex-direction:column;align-items:stretch;padding:12px 4%;gap:4px;border-bottom:1px solid var(--line);display:none;z-index:70}
   nav.menu.open{display:flex}
+  :root.light nav.menu{background:rgba(244,247,252,.98)}
   nav.menu a{padding:12px 16px}
   .games-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
@@ -415,7 +420,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
         <div class="step"><div class="num">1</div><h4>Pilih Game</h4><p>Pilih game yang ingin kamu top up.</p></div>
         <div class="step"><div class="num">2</div><h4>Pilih Nominal</h4><p>Pilih nominal top up yang diinginkan.</p></div>
         <div class="step"><div class="num">3</div><h4>Isi Data</h4><p>Masukkan ID game, Server ID (jika ada), dan nomor WhatsApp pembeli.</p></div>
-        <div class="step"><div class="num">4</div><h4>Pesan & Bayar</h4><p>Pilih metode pembayaran, kirim pesan otomatis ke WhatsApp, lalu upload bukti transfer.</p></div>
+        <div class="step"><div class="num">4</div><h4>Bayar & Pesan</h4><p>Pilih metode pembayaran, bayar, upload bukti transfer, lalu tekan Pesan Sekarang via WhatsApp.</p></div>
         <div class="step"><div class="num">5</div><h4>Tunggu Diproses</h4><p>Pesanan diproses setelah pembayaran dikonfirmasi.</p></div>
       </div>
       <div class="info-card" style="margin-top:26px">
@@ -737,7 +742,7 @@ function bersih(v){
 const getToken = () => sessionStorage.getItem('lakbro_token') || '';
 
 async function apiGet(action){
-  const res = await fetch(API_URL + '?action=' + encodeURIComponent(action));
+  const res = await fetch(API_URL + '?action=' + encodeURIComponent(action), {signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined});
   return bersih(await res.json());
 }
 async function apiPost(action, body){
@@ -763,7 +768,21 @@ async function loadOrders(){
     renderAdminPesanan();
   }catch(err){ toast('Gagal memuat pesanan: ' + err.message); }
 }
+let loadState = 'loading';
+function emptyHTML(label){
+  if(loadState === 'loading') return `<div class="loading">Memuat ${label}</div>`;
+  const isi = loadState === 'error' ? 'Gagal memuat data.<br><button class="btn btn-ghost btn-sm" onclick="retryLoad()">Coba lagi</button>' : 'Belum ada game.';
+  return `<div style="grid-column:1/-1;text-align:center;color:var(--muted)">${isi}</div>`;
+}
+function renderAll(){ renderReviews(); renderHomeGames(); renderTopupGames(); renderPricelist(); renderGameFilterChips(); renderPriceFilterChips(); }
+async function retryLoad(){
+  loadState = 'loading'; renderAll();
+  await loadAllData();
+  renderAll(); checkAdminSession();
+  if(location.hash) route();
+}
 async function loadAllData(){
+  loadState = 'loading';
   try{
     const res = await apiGet('getAll');
     if(!res.ok) throw new Error(res.error || 'Gagal memuat data');
@@ -771,7 +790,9 @@ async function loadAllData(){
     REVIEWS = res.reviews || [];
     GAMES = res.games || {};
     PAYMENT = res.payment || {note:"", qris:"", methods:[]};
+    loadState = 'ok';
   }catch(err){
+    loadState = 'error';
     console.error('Load error:', err);
     toast('Gagal memuat data. Cek koneksi / API URL.');
   }
@@ -785,7 +806,18 @@ function toast(msg){
   toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
 }
 
-function go(page, param){
+function route(){
+  let [page, param] = location.hash.slice(1).split('=');
+  param = param ? decodeURIComponent(param) : undefined;
+  if(!document.getElementById('page-' + page)) page = 'home';
+  if(page === 'produk' && !GAMES[param]) page = 'topup';
+  go(page, param, true);
+}
+function go(page, param, fromHistory){
+  if(!fromHistory){
+    const hash = '#' + page + (param ? '=' + encodeURIComponent(param) : '');
+    if(location.hash !== hash) history.pushState(null, '', hash);
+  }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const target = document.getElementById('page-'+page);
   if(target) target.classList.add('active');
@@ -848,13 +880,13 @@ function bindGameCards(container){
 }
 function renderHomeGames(){
   const el = document.getElementById('homeGames'); if(!el) return;
-  if(!gameNames().length){ el.innerHTML = '<div class="loading">Memuat game</div>'; return; }
+  if(!gameNames().length){ el.innerHTML = emptyHTML('game'); return; }
   el.innerHTML = gameCardsHTML("");
   bindGameCards(el);
 }
 function renderTopupGames(){
   const el = document.getElementById('topupGames'); if(!el) return;
-  if(!gameNames().length){ el.innerHTML = '<div class="loading">Memuat game</div>'; return; }
+  if(!gameNames().length){ el.innerHTML = emptyHTML('game'); return; }
   el.innerHTML = gameCardsHTML(searchGameQuery);
   bindGameCards(el);
 }
@@ -896,6 +928,8 @@ function renderProdukPage(game){
   const m = GAMES[game] || {desc:"", idLabel:"ID Game", idPh:"", ketentuan:[]};
   const needsServer = !!(m.serverLabel && m.serverLabel.trim() !== "");
   const c = document.getElementById('produkContainer');
+  // keyboard angka hanya untuk game yang ID-nya pasti angka, selain itu keyboard huruf
+  const keyboard = /free ?fire|mobile ?legends?/i.test(game) ? 'numeric' : 'text';
   c.innerHTML = `
     <button class="btn btn-ghost btn-sm" id="backTopup" style="margin-bottom:18px">← Kembali ke Top Up Game</button>
     <div class="product-head">${logoGame(game)}<div><h1>Top Up ${game}</h1><p>${m.desc||""}</p></div></div>
@@ -908,13 +942,13 @@ function renderProdukPage(game){
       <div class="form-grid">
         <div class="field">
           <label>${m.idLabel||"ID Game"}</label>
-          <input id="gameId" placeholder="${m.idPh||""}" autocomplete="off" inputmode="numeric">
+          <input id="gameId" placeholder="${m.idPh||""}" autocomplete="off" autocapitalize="off" inputmode="${keyboard}">
           <div class="field-error" id="errGameId"></div>
           <div class="field-hint" id="hintGameId"></div>
         </div>
         ${needsServer ? `<div class="field">
           <label>${m.serverLabel}</label>
-          <input id="serverId" placeholder="${m.serverPh||""}" autocomplete="off" inputmode="numeric">
+          <input id="serverId" placeholder="${m.serverPh||""}" autocomplete="off" autocapitalize="off" inputmode="${keyboard}">
           <div class="field-error" id="errServerId"></div>
         </div>` : ``}
         <div class="field">
@@ -1153,7 +1187,7 @@ function updateSummary(){
 /* ============ VALIDASI INPUT (#9) ============ */
 function validatePhone(v){
   if(!v) return {ok:false, msg:'Nomor WhatsApp wajib diisi'};
-  const clean = v.replace(/[\s\-\(\)]/g, '');
+  const clean = v.replace(/[\s\-\(\)]/g, '').replace(/^\+/, '');
   if(!/^(0|62|8)\d{8,14}$/.test(clean)){
     return {ok:false, msg:'Format nomor tidak valid. Contoh: 08123456789 atau 628123456789'};
   }
@@ -1216,7 +1250,7 @@ async function checkout(){
   const phoneEl = document.getElementById('buyerPhone');
   const sidEl = document.getElementById('serverId');
   const gid = gidEl.value.trim();
-  const phone = phoneEl.value.trim();
+  const phone = phoneEl.value.replace(/[\s\-()+]/g,'');
   const m = GAMES[currentGame] || {idLabel:"ID Game"};
   const needsServer = !!(m.serverLabel && m.serverLabel.trim() !== "");
   const sid = needsServer ? (sidEl?.value.trim() || '') : '';
@@ -1228,6 +1262,13 @@ async function checkout(){
   if(!ok1){ toast('Periksa kembali ' + (m.idLabel || 'ID Game')); gidEl.focus(); return; }
   if(!ok3){ toast('Periksa kembali ' + (m.serverLabel || 'Server ID')); sidEl.focus(); return; }
   if(!ok2){ toast('Periksa kembali nomor WhatsApp'); phoneEl.focus(); return; }
+  if(((PAYMENT.methods||[]).length || PAYMENT.qris) && !selectedMethod){ toast('Pilih metode pembayaran!'); return; }
+  const btn = document.getElementById('btnCheckout');
+  if(btn.disabled) return;
+  btn.disabled = true;
+  // tab dibuka saat klik (sebelum await) supaya tidak diblokir browser
+  const waWin = window.open('', '_blank');
+  try{ waWin.opener = null; waWin.document.body.textContent = 'Menyimpan pesanan…'; }catch(e){}
 
   const order = {
     id: Date.now(),
@@ -1253,6 +1294,8 @@ async function checkout(){
     document.getElementById('cekHasil').innerHTML = `<p>Pesanan tersimpan. Catat kodemu: <b>LB${order.id}</b></p>`;
     try{ localStorage.setItem('lakbro_cek', JSON.stringify(['LB' + order.id, phone])); }catch(e){}
   }catch(err){
+    if(waWin) waWin.close();
+    btn.disabled = false;
     toast('Gagal simpan pesanan: ' + err.message);
     return;
   }
@@ -1289,7 +1332,9 @@ async function checkout(){
 
   const waNumber = WA_NUMBER.startsWith('0') ? '62' + WA_NUMBER.slice(1) : WA_NUMBER;
   const teks = encodeURIComponent(msg);
-  window.open(`https://wa.me/${waNumber}?text=${teks}`, '_blank');
+  const url = `https://wa.me/${waNumber}?text=${teks}`;
+  if(waWin) waWin.location.href = url;
+  document.getElementById('cekHasil').innerHTML += `<p><a class="btn btn-primary" href="${url}" target="_blank" rel="noopener">Buka WhatsApp</a></p>`;
   toast('Pesanan tersimpan! Lanjutkan di WhatsApp.');
   document.getElementById('btnReset').click();
   go('status');
@@ -1297,7 +1342,7 @@ async function checkout(){
 
 function renderPricelist(){
   const c = document.getElementById('pricelistContainer'); if(!c) return;
-  if(!gameNames().length){ c.innerHTML = '<div class="loading">Memuat pricelist</div>'; return; }
+  if(!gameNames().length){ c.innerHTML = emptyHTML('pricelist'); return; }
 
   const q = searchPriceQuery.trim().toLowerCase();
   const activeFilter = activePriceFilter;
@@ -1787,7 +1832,7 @@ async function cekStatus(){
   if(!ok1){ toast('Periksa kode pesanan!'); kodeEl.focus(); return; }
   if(!ok2){ toast('Periksa nomor WhatsApp!'); phoneEl.focus(); return; }
   const id = kodeEl.value.replace(/\D/g,'');
-  const phone = phoneEl.value.trim();
+  const phone = phoneEl.value.replace(/[\s\-()+]/g,'');
   out.textContent = 'Memeriksa...';
   try{
     const res = await apiPost('cekStatus', {id, phone});
@@ -1803,12 +1848,12 @@ function applyTheme(theme){
     document.documentElement.classList.add('light');
     const btn = document.getElementById('themeToggle');
     if(btn) btn.textContent = '☀️';
-    localStorage.setItem('lakbro_theme', 'light');
+    try{ localStorage.setItem('lakbro_theme', 'light'); }catch(e){}
   } else {
     document.documentElement.classList.remove('light');
     const btn = document.getElementById('themeToggle');
     if(btn) btn.textContent = '🌙';
-    localStorage.setItem('lakbro_theme', 'dark');
+    try{ localStorage.setItem('lakbro_theme', 'dark'); }catch(e){}
   }
 }
 function toggleTheme(){
@@ -1816,7 +1861,7 @@ function toggleTheme(){
   applyTheme(isLight ? 'dark' : 'light');
 }
 function initTheme(){
-  const saved = localStorage.getItem('lakbro_theme');
+  let saved = null; try{ saved = localStorage.getItem('lakbro_theme'); }catch(e){}
   if(saved === 'light'){ applyTheme('light'); }
   else if(saved === 'dark'){ applyTheme('dark'); }
   else {
@@ -1914,6 +1959,8 @@ async function init(){
   renderTopupGames();
   renderPricelist();
   checkAdminSession();
+  window.addEventListener('popstate', route);
+  if(location.hash) route();
 }
 
 if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
