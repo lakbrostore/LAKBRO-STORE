@@ -739,9 +739,8 @@ function renderProdukPage(game){
       </div>
       <div class="ketentuan"><h4>📌 Ketentuan ${game}</h4><ul>${(m.ketentuan||[]).map(k=>`<li>${k}</li>`).join('')}</ul></div>
     </div>
-    ${renderPaymentBox()}
     <div class="summary">
-      <h3>4. Ringkasan Pesanan</h3>
+      <h3>3. Ringkasan Pesanan</h3>
       <div class="summary-row"><span>Game</span><span>${game}</span></div>
       <div class="summary-row"><span>Nominal</span><span id="sumNominal">—</span></div>
       <div class="summary-row"><span>Harga</span><span id="sumHarga">—</span></div>
@@ -751,6 +750,7 @@ function renderProdukPage(game){
       <div class="summary-row"><span>Metode Pembayaran</span><span id="sumMethod">—</span></div>
       <div class="summary-total"><span>Total</span><b id="sumTotal">—</b></div>
     </div>
+    ${renderPaymentBox()}
     <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
       <button class="btn btn-primary" id="btnCheckout">📱 Pesan Sekarang via WhatsApp</button>
       <button class="btn btn-ghost" id="btnReset">Reset</button>
@@ -831,7 +831,7 @@ function renderPaymentBox(){
   const pay = PAYMENT || {methods:[], qris:"", note:""};
   const methods = pay.methods || [];
   if(!methods.length && !pay.qris && !pay.note){
-    return `<div class="payment-box"><h3>3. Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
+    return `<div class="payment-box"><h3>4. Instruksi Pembayaran</h3><p style="color:var(--muted);font-size:.85rem">Instruksi pembayaran belum diatur oleh admin.</p></div>`;
   }
 
   let choiceHTML = '';
@@ -900,7 +900,7 @@ function renderPaymentBox(){
   </div>`;
 
   return `<div class="payment-box">
-    <h3>3. Instruksi Pembayaran</h3>
+    <h3>4. Instruksi Pembayaran</h3>
     ${finalChoice}
     ${methodDetails}
     ${qrisDetail}
