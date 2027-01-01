@@ -237,6 +237,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
       <a data-page="topup">Top Up Game</a>
       <a data-page="pricelist">Pricelist</a>
       <a data-page="cara">Cara Order</a>
+      <a data-page="status">Cek Pesanan</a>
       <a data-page="ulasan">Ulasan</a>
       <a data-page="faq">FAQ</a>
       <a data-page="kontak">Kontak</a>
@@ -374,6 +375,18 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
   </div></section>
 </div>
 
+<div class="page" id="page-status">
+  <section class="block"><div class="container">
+    <div class="sec-title"><h2>CEK <span>PESANAN</span></h2><p>Masukkan kode pesanan dan nomor WhatsApp yang dipakai saat memesan.</p></div>
+    <div class="info-card" style="max-width:440px;margin:0 auto">
+      <div class="field"><label>Kode Pesanan</label><input id="cekKode" placeholder="LB1234567890123"></div>
+      <div class="field"><label>Nomor WhatsApp</label><input id="cekPhone" inputmode="tel" placeholder="08123456789"></div>
+      <button class="btn btn-primary" id="btnCek" style="width:100%">Cek Status</button>
+      <div id="cekHasil" aria-live="polite" style="margin-top:16px"></div>
+    </div>
+  </div></section>
+</div>
+
 <div class="page" id="page-admin">
   <section class="block">
     <div class="container">
@@ -456,7 +469,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
           <div class="toolbar">
             <select id="filterStatus">
               <option value="">Semua Status</option>
-              <option>Pending</option><option>Diproses</option><option>Selesai</option><option>Dibatalkan</option>
+              <option value="Pending">Menunggu pembayaran</option><option value="Dikonfirmasi">Pembayaran dikonfirmasi</option><option value="Diproses">Sedang diproses</option><option value="Selesai">Berhasil</option><option>Dibatalkan</option>
             </select>
           </div>
           <div class="table-scroll">
@@ -487,7 +500,8 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
         <a data-page="topup">Top Up Game</a>
         <a data-page="pricelist">Pricelist</a>
         <a data-page="cara">Cara Order</a>
-        <a data-page="ulasan">Ulasan</a>
+        <a data-page="status">Cek Pesanan</a>
+      <a data-page="ulasan">Ulasan</a>
       <a data-page="faq">FAQ</a>
       <a data-page="kontak">Kontak</a>
       </div>
@@ -581,6 +595,7 @@ let PRODUCTS = [];
 let GAMES = {};
 let PAYMENT = {note:"", qris:"", methods:[]};
 let ORDERS = [];
+const STATUS = {Pending:'Menunggu pembayaran', Dikonfirmasi:'Pembayaran dikonfirmasi', Diproses:'Sedang diproses', Selesai:'Berhasil', Dibatalkan:'Dibatalkan'};
 let REVIEWS = [];
 let currentGame = "";
 let selectedNominal = null;
@@ -970,7 +985,12 @@ async function checkout(){
   try{
     const res = await apiPost('addOrder', {order});
     if(!res.ok) throw new Error(res.error || 'Gagal simpan');
+    order.id = res.id;
     ORDERS.push(order);
+    document.getElementById('cekKode').value = 'LB' + order.id;
+    document.getElementById('cekPhone').value = phone;
+    document.getElementById('cekHasil').innerHTML = `<p>Pesanan tersimpan. Catat kodemu: <b>LB${order.id}</b></p>`;
+    try{ localStorage.setItem('lakbro_cek', JSON.stringify(['LB' + order.id, phone])); }catch(e){}
   }catch(err){
     toast('Gagal simpan pesanan: ' + err.message);
     return;
@@ -992,6 +1012,7 @@ async function checkout(){
 
   const msg =
     `*PESANAN BARU – LAKBRO GAME STORE*%0A` +
+    `Kode: LB${order.id}%0A` +
     `================================%0A` +
     `🎮 Game: ${currentGame}%0A` +
     `💎 Nominal: ${p.nominal}%0A` +
@@ -1010,6 +1031,7 @@ async function checkout(){
   window.open(`https://wa.me/${waNumber}?text=${teks}`, '_blank');
   toast('Pesanan tersimpan! Lanjutkan di WhatsApp.');
   document.getElementById('btnReset').click();
+  go('status');
 }
 
 function renderPricelist(){
@@ -1399,7 +1421,7 @@ function renderAdminPesanan(){
   os.sort((a,b)=>b.id - a.id);
   const body = document.getElementById('adminPesananBody'); if(!body) return;
   if(!os.length){ body.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">Belum ada pesanan</td></tr>'; return; }
-  const bc = {"Pending":"badge-pending","Diproses":"badge-proses","Selesai":"badge-selesai","Dibatalkan":"badge-batal"};
+  const bc = {"Pending":"badge-pending","Dikonfirmasi":"badge-proses","Diproses":"badge-proses","Selesai":"badge-selesai","Dibatalkan":"badge-batal"};
   body.innerHTML = os.map(o=>{
     const buktiHTML = o.bukti
       ? `<a href="${o.bukti}" target="_blank"><img src="${o.bukti}" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"></a>`
@@ -1408,15 +1430,15 @@ function renderAdminPesanan(){
           : '-');
     return `
     <tr>
-      <td>${o.waktu}</td><td>${o.game}</td><td>${o.nominal}</td><td>${o.gameId}</td>
+      <td>${o.waktu}<br><small>LB${o.id}</small></td><td>${o.game}</td><td>${o.nominal}</td><td>${o.gameId}</td>
       <td>${o.serverId || '-'}</td>
       <td>${o.phone||'-'}</td>
       <td>Rp ${o.harga.toLocaleString('id-ID')}</td>
-      <td><span class="badge-status ${bc[o.status]||'badge-pending'}">${o.status}</span></td>
+      <td><span class="badge-status ${bc[o.status]||'badge-pending'}">${STATUS[o.status]||o.status}</span></td>
       <td>${buktiHTML}</td>
       <td><div class="actions">
         <select data-status="${o.id}" style="background:#0a1124;border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:#fff;font-size:.75rem">
-          ${["Pending","Diproses","Selesai","Dibatalkan"].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+          ${Object.keys(STATUS).map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${STATUS[s]}</option>`).join('')}
         </select>
         <button class="btn btn-danger btn-sm" data-delorder="${o.id}">Hapus</button>
       </div></td>
@@ -1475,7 +1497,26 @@ async function addReview(){
   if(await saveReviews([r, ...REVIEWS].slice(0,25))) ['rName','rGame','rText'].forEach(id=>document.getElementById(id).value='');
 }
 
+async function cekStatus(){
+  const out = document.getElementById('cekHasil');
+  const id = document.getElementById('cekKode').value.replace(/\D/g,'');
+  const phone = document.getElementById('cekPhone').value.trim();
+  if(!id || !phone){ toast('Isi kode pesanan dan nomor WhatsApp!'); return; }
+  out.textContent = 'Memeriksa...';
+  try{
+    const res = await apiPost('cekStatus', {id, phone});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    const p = res.pesanan;
+    out.innerHTML = `<h3>${STATUS[p.status]||p.status}</h3><p>${p.game} – ${p.nominal}<br>Rp ${Number(p.harga).toLocaleString('id-ID')}<br><small>${p.waktu}</small></p>`;
+  }catch(err){ out.textContent = err.message; }
+}
+
 async function init(){
+  document.getElementById('btnCek').addEventListener('click', cekStatus);
+  try{
+    const c = JSON.parse(localStorage.getItem('lakbro_cek'));
+    if(c){ document.getElementById('cekKode').value = c[0]; document.getElementById('cekPhone').value = c[1]; }
+  }catch(e){}
   document.getElementById('btnAddReview').addEventListener('click', addReview);
   document.getElementById('tahun').textContent = new Date().getFullYear();
   const lh = document.getElementById('logoHeader'); if(lh) lh.innerHTML = LOGO_SVG;
