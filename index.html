@@ -237,6 +237,8 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
       <a data-page="topup">Top Up Game</a>
       <a data-page="pricelist">Pricelist</a>
       <a data-page="cara">Cara Order</a>
+      <a data-page="ulasan">Ulasan</a>
+      <a data-page="faq">FAQ</a>
       <a data-page="kontak">Kontak</a>
     </nav>
   </div>
@@ -353,6 +355,25 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
   </section>
 </div>
 
+<div class="page" id="page-ulasan">
+  <section class="block"><div class="container">
+    <div class="sec-title"><h2>ULASAN <span>PELANGGAN</span></h2><p>Ulasan dari pembeli LAKBRO.</p></div>
+    <div class="contact-grid" id="reviewList"></div>
+    <p style="text-align:center;margin-top:22px"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/6285782384104?text=Halo%20LAKBRO%2C%20ini%20ulasan%20saya.%0ANama%2Fsamaran%3A%0AGame%3A%0ABintang%20(1-5)%3A%0AKomentar%3A">Kirim Ulasan via WhatsApp</a></p>
+  </div></section>
+</div>
+
+<div class="page" id="page-faq">
+  <section class="block"><div class="container">
+    <div class="sec-title"><h2>PERTANYAAN <span>UMUM</span></h2></div>
+    <details class="info-card"><summary><b>Bagaimana cara melakukan top up?</b></summary><p>Pilih game dan nominal, isi data, pilih metode pembayaran, lalu tekan Pesan Sekarang via WhatsApp.</p></details>
+    <details class="info-card"><summary><b>Berapa lama proses pengiriman?</b></summary><p>Maksimal 1x24 jam setelah pembayaran dikonfirmasi. Jam operasional 08.00 – 20.00 WIB.</p></details>
+    <details class="info-card"><summary><b>Bagaimana jika salah memasukkan ID?</b></summary><p>Segera hubungi admin. Jika belum diproses, data masih bisa diperbaiki. Jika sudah terkirim ke ID yang salah, tidak ada refund.</p></details>
+    <details class="info-card"><summary><b>Bagaimana jika pembayaran berhasil tetapi pesanan belum diproses?</b></summary><p>Kirim detail pesanan dan bukti pembayaran ke WhatsApp LAKBRO agar admin bisa mengeceknya.</p></details>
+    <details class="info-card"><summary><b>Apakah bisa melakukan refund?</b></summary><p>Bisa jika pesanan gagal diproses oleh LAKBRO. Top up yang sudah berhasil atau salah ID tidak bisa di-refund.</p></details>
+  </div></section>
+</div>
+
 <div class="page" id="page-admin">
   <section class="block">
     <div class="container">
@@ -376,6 +397,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
           <div class="tab" data-tab="game">Kelola Game</div>
           <div class="tab" data-tab="pembayaran">Pembayaran</div>
           <div class="tab" data-tab="pesanan">Daftar Pesanan</div>
+          <div class="tab" data-tab="ulasan">Ulasan</div>
         </div>
 
         <div class="admin-panel active" id="panel-produk">
@@ -403,10 +425,6 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
             <h3>Instruksi Pembayaran</h3>
             <p style="font-size:.82rem;color:var(--muted)">Atur metode pembayaran (DANA, BCA, dll), catatan, dan string QRIS. QRIS akan digenerate otomatis di halaman produk.</p>
           </div>
-          <div class="field"><label>Biaya Admin (Rp)</label>
-            <input id="payFee" type="number" min="0" placeholder="Contoh: 1000">
-            <small>Ditambahkan ke total setiap pesanan. Isi 0 jika tanpa biaya.</small>
-          </div>
           <div class="field"><label>Catatan Pembayaran (opsional)</label>
             <textarea id="payNote" rows="2" placeholder="Contoh: Transfer tepat sesuai total, lalu upload bukti transfer."></textarea>
           </div>
@@ -422,6 +440,16 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
           <div style="margin-top:18px">
             <button class="btn btn-primary" id="btnSavePayment" style="width:100%">💾 Simpan Pengaturan Pembayaran</button>
           </div>
+        </div>
+
+        <div class="admin-panel" id="panel-ulasan">
+          <p style="color:var(--muted);font-size:.82rem;margin-bottom:12px">Masukkan hanya ulasan asli dari pembeli. Maksimal 25 ulasan.</p>
+          <div class="field"><label>Nama / samaran</label><input id="rName" maxlength="30"></div>
+          <div class="field"><label>Game</label><input id="rGame" maxlength="30" placeholder="Contoh: Free Fire"></div>
+          <div class="field"><label>Bintang</label><select id="rStar"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+          <div class="field"><label>Komentar</label><textarea id="rText" rows="3" maxlength="200"></textarea></div>
+          <button class="btn btn-primary" id="btnAddReview">+ Tambah Ulasan</button>
+          <div id="reviewAdmin" style="margin-top:16px"></div>
         </div>
 
         <div class="admin-panel" id="panel-pesanan">
@@ -459,7 +487,9 @@ footer{border-top:1px solid var(--line);padding:38px 0 26px;margin-top:30px;back
         <a data-page="topup">Top Up Game</a>
         <a data-page="pricelist">Pricelist</a>
         <a data-page="cara">Cara Order</a>
-        <a data-page="kontak">Kontak</a>
+        <a data-page="ulasan">Ulasan</a>
+      <a data-page="faq">FAQ</a>
+      <a data-page="kontak">Kontak</a>
       </div>
       <div>
         <h4>Informasi</h4>
@@ -551,6 +581,7 @@ let PRODUCTS = [];
 let GAMES = {};
 let PAYMENT = {note:"", qris:"", methods:[]};
 let ORDERS = [];
+let REVIEWS = [];
 let currentGame = "";
 let selectedNominal = null;
 let pendingLogoData = "";
@@ -598,6 +629,7 @@ async function loadAllData(){
     const res = await apiGet('getAll');
     if(!res.ok) throw new Error(res.error || 'Gagal memuat data');
     PRODUCTS = res.products || [];
+    REVIEWS = res.reviews || [];
     GAMES = res.games || {};
     PAYMENT = res.payment || {note:"", qris:"", methods:[]};
   }catch(err){
@@ -706,7 +738,6 @@ function renderProdukPage(game){
       ${needsServer ? `<div class="summary-row"><span>${m.serverLabel}</span><span id="sumServer">—</span></div>` : ``}
       <div class="summary-row"><span>WhatsApp Pembeli</span><span id="sumPhone">—</span></div>
       <div class="summary-row"><span>Metode Pembayaran</span><span id="sumMethod">—</span></div>
-      <div class="summary-row"><span>Biaya Admin</span><span>Rp ${biayaAdmin().toLocaleString('id-ID')}</span></div>
       <div class="summary-total"><span>Total</span><b id="sumTotal">—</b></div>
     </div>
     ${renderPaymentBox()}
@@ -785,7 +816,6 @@ function renderProdukPage(game){
   });
 }
 
-function biayaAdmin(){ return Math.max(0, Math.round(Number(PAYMENT && PAYMENT.biaya) || 0)); }
 
 function renderPaymentBox(){
   const pay = PAYMENT || {methods:[], qris:"", note:""};
@@ -908,7 +938,7 @@ function updateSummary(){
     if(m) methodLabel = m.name || 'Metode';
   }
   set('sumMethod', methodLabel);
-  set('sumTotal', p ? 'Rp ' + (p.harga + biayaAdmin()).toLocaleString('id-ID') : '—');
+  set('sumTotal', p ? 'Rp ' + (p.harga).toLocaleString('id-ID') : '—');
 }
 
 async function checkout(){
@@ -928,7 +958,7 @@ async function checkout(){
     waktu: new Date().toLocaleString('id-ID'),
     game: currentGame,
     nominal: p.nominal,
-    harga: p.harga + biayaAdmin(),
+    harga: p.harga,
     gameId: gid,
     serverId: sid,
     phone: phone,
@@ -966,7 +996,6 @@ async function checkout(){
     `🎮 Game: ${currentGame}%0A` +
     `💎 Nominal: ${p.nominal}%0A` +
     `💰 Harga: Rp ${p.harga.toLocaleString('id-ID')}%0A` +
-    `🧾 Biaya Admin: Rp ${biayaAdmin().toLocaleString('id-ID')}%0A` +
     `💵 Total Bayar: Rp ${order.harga.toLocaleString('id-ID')}%0A` +
     `🆔 ${m.idLabel}: ${gid}%0A` +
     serverLine +
@@ -1279,7 +1308,6 @@ async function hapusGame(name){
 }
 
 function renderAdminPayment(){
-  const feeEl = document.getElementById('payFee'); if(feeEl) feeEl.value = biayaAdmin();
   const noteEl = document.getElementById('payNote'); if(noteEl) noteEl.value = PAYMENT.note || '';
   const qrisEl = document.getElementById('payQris'); if(qrisEl) qrisEl.value = PAYMENT.qris || '';
   const wrap = document.getElementById('paymentMethodsAdmin'); if(!wrap) return;
@@ -1353,7 +1381,7 @@ async function hapusMethod(index){
 }
 async function savePaymentSetting(){
   const pay = JSON.parse(JSON.stringify(PAYMENT));
-  pay.biaya = Math.max(0, Math.round(Number(document.getElementById('payFee')?.value) || 0));
+  delete pay.biaya;
   pay.note = (document.getElementById('payNote')?.value || '').trim();
   pay.qris = (document.getElementById('payQris')?.value || '').trim();
   try{
@@ -1418,7 +1446,37 @@ async function hapusPesanan(id){
   }catch(err){ toast('Gagal: ' + err.message); }
 }
 
+function reviewHTML(r){
+  const n = Math.min(5, Math.max(1, Number(r.star)||5));
+  return `<b>${r.name}</b><div style="color:#fbbf24">${'★'.repeat(n)}${'☆'.repeat(5-n)}</div><small>${r.game}</small><p>${r.text}</p>`;
+}
+function renderReviews(){
+  document.getElementById('reviewList').innerHTML = REVIEWS.map(r=>`<div class="contact-item">${reviewHTML(r)}</div>`).join('') || '<p style="color:var(--muted)">Belum ada ulasan.</p>';
+  const a = document.getElementById('reviewAdmin');
+  a.innerHTML = REVIEWS.map((r,i)=>`<div class="info-card">${reviewHTML(r)}<button class="btn btn-danger btn-sm" data-delreview="${i}">Hapus</button></div>`).join('');
+  a.querySelectorAll('[data-delreview]').forEach(b=>b.addEventListener('click',()=>{
+    if(confirm('Hapus ulasan ini?')) saveReviews(REVIEWS.filter((x,i)=>i !== Number(b.dataset.delreview)));
+  }));
+}
+async function saveReviews(list){
+  try{
+    const res = await apiPost('saveReviews', {reviews: list});
+    if(!res.ok) throw new Error(res.error || 'Gagal');
+    REVIEWS = res.reviews;
+    renderReviews();
+    toast('Ulasan disimpan');
+    return true;
+  }catch(err){ toast('Gagal: ' + err.message); return false; }
+}
+async function addReview(){
+  const v = id => document.getElementById(id).value.trim();
+  const r = {name:v('rName'), game:v('rGame'), star:Number(v('rStar')), text:v('rText')};
+  if(!r.name || !r.game || !r.text){ toast('Lengkapi data ulasan!'); return; }
+  if(await saveReviews([r, ...REVIEWS].slice(0,25))) ['rName','rGame','rText'].forEach(id=>document.getElementById(id).value='');
+}
+
 async function init(){
+  document.getElementById('btnAddReview').addEventListener('click', addReview);
   document.getElementById('tahun').textContent = new Date().getFullYear();
   const lh = document.getElementById('logoHeader'); if(lh) lh.innerHTML = LOGO_SVG;
   const lf = document.getElementById('logoFooter'); if(lf) lf.innerHTML = LOGO_SVG;
@@ -1455,6 +1513,7 @@ async function init(){
   const btnSavePayment = document.getElementById('btnSavePayment'); if(btnSavePayment) btnSavePayment.addEventListener('click', savePaymentSetting);
 
   await loadAllData();
+  renderReviews();
   renderHomeGames();
   renderTopupGames();
   renderPricelist();
