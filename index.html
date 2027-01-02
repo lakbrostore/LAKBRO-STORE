@@ -724,6 +724,7 @@ let currentGame = "";
 let selectedNominal = null;
 let pendingLogoData = "";
 let pendingProofData = "";
+let currentNick = "";
 let selectedMethod = null;
 
 /* ==== STATE SEARCH & FILTER (#6) ==== */
@@ -745,19 +746,36 @@ async function apiGet(action){
   const res = await fetch(API_URL + '?action=' + encodeURIComponent(action), {signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined});
   return bersih(await res.json());
 }
-async function apiPost(action, body){
-  const res = await fetch(API_URL + '?action=' + encodeURIComponent(action), {
-    method: 'POST',
-    body: JSON.stringify({...body, token: getToken()}),
-    headers: {'Content-Type':'text/plain;charset=utf-8'}
-  });
-  const data = bersih(await res.json());
-  if(data.error === 'SESI_HABIS'){
-    sessionStorage.removeItem('lakbro_token');
-    checkAdminSession();
-    data.error = 'Sesi habis, silakan login lagi';
+async function apiPost(action, body = {}){
+  // Aksi publik tidak memerlukan token login admin.
+  // Aksi dashboard/admin tetap mengirim token seperti sebelumnya.
+  const publicActions = ['login', 'addOrder', 'cekStatus', 'cekNick'];
+  const payload = publicActions.includes(action)
+    ? body
+    : {...body, token: getToken()};
+
+  try {
+    const res = await fetch(API_URL + '?action=' + encodeURIComponent(action), {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: {'Content-Type':'text/plain;charset=utf-8'}
+    });
+
+    if(!res.ok){
+      throw new Error('Server tidak merespons dengan baik (HTTP ' + res.status + ')');
+    }
+
+    const data = bersih(await res.json());
+    if(data.error === 'SESI_HABIS'){
+      sessionStorage.removeItem('lakbro_token');
+      if(typeof checkAdminSession === 'function') checkAdminSession();
+      data.error = 'Sesi admin habis, silakan login kembali';
+    }
+    return data;
+  } catch(error) {
+    console.error('API Error [' + action + ']:', error);
+    return {ok:false, error:'Terjadi gangguan koneksi. Silakan coba lagi.'};
   }
-  return data;
 }
 async function loadOrders(){
   if(!getToken()) return;
@@ -1022,6 +1040,33 @@ function renderProdukPage(game){
   bindPayChoice();
 
   c.querySelector('#btnCheckout').addEventListener('click', checkout);
+  // cek nickname otomatis
+  const idIn = c.querySelector('#gameId'), srvIn = c.querySelector('#serverId');
+  const info = document.createElement('div');
+  info.style.cssText = 'margin-top:6px;font-size:.85rem;font-weight:600;color:var(--blue)';
+  idIn.closest('.field').appendChild(info);
+  let tunda, urutan = 0;
+  const batalNick = () => { clearTimeout(tunda); urutan++; currentNick = ''; info.textContent = ''; };
+  const cariNick = () => {
+    batalNick();
+    const id = idIn.value.trim(), server = srvIn ? srvIn.value.trim() : '', ini = urutan;
+    if(id.length < 3 || (srvIn && server.length < 3)) return;
+    tunda = setTimeout(async () => {
+      info.textContent = 'Mengecek nickname…';
+      let teks = 'Cek nickname sedang gangguan, pesanan tetap bisa dibuat.';
+      try{
+        const res = await apiPost('cekNick', {game, id, server});
+        if(ini !== urutan) return;
+        if(res.ok){ currentNick = res.nick; teks = '✓ Nickname: ' + res.nick; }
+        else if(res.error) teks = res.error;
+      }catch(e){}
+      if(ini === urutan) info.textContent = teks;
+    }, 900);
+  };
+  batalNick();
+  idIn.addEventListener('input', cariNick);
+  if(srvIn) srvIn.addEventListener('input', cariNick);
+  c.querySelector('#btnReset').addEventListener('click', batalNick);
   c.querySelector('#btnReset').addEventListener('click', ()=>{
     selectedNominal = null;
     pendingProofData = "";
@@ -1281,6 +1326,7 @@ async function checkout(){
     phone: phone,
     status: "Pending",
     extra: "",
+    nick: currentNick,
     bukti: pendingProofData || ""
   };
 
@@ -1323,6 +1369,7 @@ async function checkout(){
     `💰 Harga: Rp ${p.harga.toLocaleString('id-ID')}\n` +
     `💵 Total Bayar: Rp ${order.harga.toLocaleString('id-ID')}\n` +
     `🆔 ${m.idLabel}: ${gid}\n` +
+    (order.nick ? `👤 Nickname: ${order.nick}\n` : '') +
     serverLine +
     `📱 WhatsApp Pembeli: ${phone}\n` +
     `================================\n` +
